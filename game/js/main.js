@@ -3,7 +3,7 @@
 // frame, and renders the DOM (dialogue, ledger, pages, pocket) from state.
 import { applyClick, createGameState, MISSING_WORDS, resetGame } from "./puzzle.js";
 import { showDialogue } from "./dialogue.js";
-import { ledgerText } from "./memory.js";
+import { ledgerText, nextRequiredPage, rememberAloud } from "./memory.js";
 import { renderInventory } from "./inventory.js";
 import { attachHotspotHover, hoverOff } from "./hotspots.js";
 import { paintScene } from "./scene.js";
@@ -20,13 +20,21 @@ let state = shotName ? stateForShot(shotName) : createGameState();
 /** Push the whole state into the DOM: dialogue, ledger, pages, pocket. */
 function render() {
   showDialogue(state.dialogueId);
+  stage.dataset.stage = state.stage;
   document.getElementById("ledger").textContent = ledgerText(state);
+  document.getElementById("anaBubble").textContent = rememberAloud(state);
+  document.getElementById("stamp1").hidden = !state.mended.river || state.stage === "S4";
+  document.getElementById("stamp2").hidden = !state.mended.bridge || state.stage === "S4";
   renderInventory(state);
+  const next = nextRequiredPage(state);
   for (const page of ["river", "bridge", "bell"]) {
     const el = document.getElementById("page-" + page);
     el.classList.toggle("mended", state.mended[page]);
     el.classList.toggle("held", state.held === page);
     el.classList.toggle("hovered", state.hover === "page-" + page);
+    // Only the page the story calls for shows: the rest wait, folded
+    // shut, in the torn stack by the press.
+    el.classList.toggle("stacked", state.held !== page && (state.mended[page] || page !== next));
     document.getElementById("stack-" + page).style.display = state.mended[page] ? "block" : "none";
     const word = el.querySelector(".blank, .filledWord");
     if (word) {

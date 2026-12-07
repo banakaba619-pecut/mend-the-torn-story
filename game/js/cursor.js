@@ -1,13 +1,14 @@
 // cursor.js — the cursor says what answers back, one label per target.
+// Each label is a verb plus a mark, big enough to read at thumbnail size.
 export const CURSOR_LABELS = {
-  "page-river": "READ",
-  "page-bridge": "READ",
-  "page-bell": "READ",
-  "ink": "DIP",
-  "folder": "SMOOTH",
-  "press": "BIND",
-  "ana": "TALK",
-  "book": "READ",
+  "page-river": "\u25c9 READ",
+  "page-bridge": "\u25c9 READ",
+  "page-bell": "\u25c9 READ",
+  "ink": "\u2712 DIP",
+  "folder": "\u2261 SMOOTH",
+  "press": "\u25bc PRESS",
+  "ana": "\u275d TALK",
+  "book": "\u25c9 READ",
 };
 
 export const TOOLTIPS = {

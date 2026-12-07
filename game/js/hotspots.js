@@ -2,11 +2,11 @@
 import { cursorLabelFor, tooltipFor } from "./cursor.js";
 
 const TOOLTIP_SPOTS = {
-  "page-river": [430, 150],
-  "page-bridge": [880, 280],
-  "page-bell": [160, 280],
-  "ink": [180, 392],
-  "press": [1000, 340],
+  "page-river": [500, 130],
+  "page-bridge": [500, 120],
+  "page-bell": [500, 120],
+  "ink": [260, 380],
+  "press": [980, 320],
 };
 
 /** Show the hover state for a target: label, tooltip, and glow. */

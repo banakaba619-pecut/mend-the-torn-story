@@ -1,4 +1,5 @@
-// memory.js — the desk ledger: what Ana remembers, always on screen.
+// memory.js — the desk ledger: what Ana remembers, always on screen,
+// in full sentences, never as an empty placeholder.
 export const PAGE_ORDER = ["river", "bridge", "bell"];
 
 /** How many pages are mended so far. */
@@ -16,11 +17,19 @@ export function nextRequiredPage(state) {
 
 /** Ledger line for the desk front edge, matching the dialogue at every stage. */
 export function ledgerText(state) {
-  const n = mendedCount(state);
   const done = PAGE_ORDER.filter((p) => state.mended[p]);
-  if (done.length === 0) return "MENDED: 0/3 \u00b7 REMEMBERS: \u2014";
+  if (done.length === 0) return "ANA IS WAITING";
   const remembered = done.map((p) => p + " \u2713").join(" \u00b7 ");
-  return "MENDED: " + n + "/3 \u00b7 REMEMBERS: " + remembered;
+  return "ANA REMEMBERS: " + remembered;
+}
+
+/** What Ana says aloud about what she remembers, in her own words. */
+export function rememberAloud(state) {
+  const done = PAGE_ORDER.filter((p) => state.mended[p]);
+  if (done.length === 0) return "Ask me!";
+  if (done.length === 1) return "I remember the river!";
+  if (done.length === 2) return "River, bridge \u2014 I remember!";
+  return "The story lives!";
 }
 
 /** Ink meter text: 3/3 down to EMPTY, one use per page. */

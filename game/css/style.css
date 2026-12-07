@@ -1,4 +1,5 @@
-/* MEND THE TORN STORY — workshop palette: paper cream, ink blue, oxblood red. */
+/* MEND THE TORN STORY v2 — restaged workshop: one hero page, Ana in the
+   scene, a sunbeam for depth, gold idle glow on every usable object. */
 :root {
   --paper: #f5efe0;
   --paper-bright: #fbf6e8;
@@ -53,34 +54,50 @@ body {
   font-size: 20px; font-weight: 700; letter-spacing: 1px;
   padding: 6px 14px; border-radius: 6px; border: 2px solid var(--gold);
 }
-#inkMeter { left: 20px; top: 534px; }
+#inkMeter { left: 1062px; top: 58px; }
+/* one thin ledger line on the desk front edge */
 #ledger {
-  left: 290px; top: 530px; width: 700px; text-align: center;
+  left: 300px; top: 530px; width: 700px; text-align: center;
   background: var(--desk-front);
+  font-size: 21px; padding: 4px 14px;
 }
 
 /* ---- torn pages (DOM, crisp serif type) ---- */
+/* Only one page ever shows: the hero page. The other two wait, folded
+   shut, in the torn stack by the press until the story calls for them. */
+/* small flourish at the foot of the big hero page */
+.pageSketch {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px; color: #c9bfa5; line-height: 1;
+}
 .page {
   position: absolute; z-index: 10;
   background: var(--paper-bright);
   border: 2px solid #d8cdb2;
   border-radius: 4px 14px 6px 12px;
   box-shadow: 4px 6px 0 rgba(30, 58, 95, 0.25);
-  padding: 18px 16px 12px;
+  padding: 26px 26px 16px;
   cursor: pointer;
   font-family: Georgia, "Times New Roman", serif;
   color: #2a2118;
+  outline: 3px solid rgba(201, 162, 39, 0.55);
+  outline-offset: 2px;
 }
 .page:hover, .page.hovered { outline: 4px solid var(--gold); outline-offset: 2px; }
 .page.held { z-index: 30; outline: 4px solid var(--gold); box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.35), 8px 10px 0 rgba(30, 58, 95, 0.3); }
 .page.mended { display: none; }
-.pageBody { font-size: 28px; line-height: 1.3; }
+.page.stacked { display: none; }
+.pageBody { font-size: 34px; line-height: 1.35; }
 .pageBody .blank { color: #8a8a8a; letter-spacing: 2px; }
 .pageBody .filledWord { color: var(--ink); font-weight: 700; }
-.pageFooter {
-  margin-top: 14px; padding-top: 10px; border-top: 1px solid #c9bfa5;
-  font-size: 20px; font-variant: small-caps; letter-spacing: 1px; color: var(--ink);
+/* The ordering rule: printed once, as the closing line of the page you lift. */
+.pageRule {
+  display: none;
+  margin-top: 18px; padding-top: 12px; border-top: 1px solid #c9bfa5;
+  font-size: 21px; font-variant: small-caps; letter-spacing: 1px; color: var(--ink);
 }
+.page.held .pageRule { display: block; }
 .pageTag {
   position: absolute; left: 50%; top: -38px; transform: translateX(-50%);
   background: var(--ink); color: var(--cream-text);
@@ -89,17 +106,17 @@ body {
   padding: 4px 12px; border-radius: 6px; border: 2px solid var(--gold);
   white-space: nowrap;
 }
-#page-bell { left: 145px; top: 246px; width: 260px; min-height: 208px; }
-#page-river { left: 370px; top: 200px; width: 520px; min-height: 300px; padding: 26px 24px 16px; }
-#page-river .pageBody { font-size: 32px; }
-#page-river .pageFooter { font-size: 21px; }
-#page-bridge { left: 860px; top: 246px; width: 280px; min-height: 208px; }
+.pageTag::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 2px; height: 12px; background: var(--gold); margin-left: -1px;
+}
+#page-bell, #page-river, #page-bridge { left: 460px; top: 100px; width: 590px; min-height: 400px; }
 .page.held {
-  left: 360px !important; top: 148px !important; width: 560px !important;
-  min-height: 340px; padding: 30px 28px 18px;
+  left: 430px !important; top: 85px !important; width: 640px !important;
+  min-height: 430px; padding: 30px 28px 18px;
 }
 .page.held .pageBody { font-size: 34px; }
-.page.held .pageFooter { font-size: 22px; }
+.page.held .pageTag { top: -34px; }
 .page.shake { animation: shakeX 0.45s ease-in-out; }
 @keyframes shakeX {
   0%, 100% { transform: translateX(0); }
@@ -109,8 +126,11 @@ body {
   80% { transform: translateX(6px); }
 }
 
-/* ---- hotspots ---- */
-.hotspot { position: absolute; z-index: 15; cursor: pointer; border-radius: 10px; }
+/* ---- hotspots: gold idle glow, so a still screenshot shows they work ---- */
+.hotspot {
+  position: absolute; z-index: 15; cursor: pointer; border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45), 0 0 22px rgba(201, 162, 39, 0.35);
+}
 .hotspot:hover, .hotspot.hovered {
   outline: 4px solid var(--gold); outline-offset: 2px;
   background: rgba(201, 162, 39, 0.14);
@@ -122,18 +142,52 @@ body {
   padding: 4px 12px; border-radius: 6px; border: 2px solid var(--gold);
   white-space: nowrap;
 }
-#hot-ink { left: 10px; top: 418px; width: 150px; height: 112px; }
-#hot-press { left: 1098px; top: 382px; width: 158px; height: 158px; }
-#hot-press .hotLabel { top: 60px; }
-#hot-ana { left: 1004px; top: 56px; width: 248px; height: 246px; }
-#hot-ana .hotLabel { top: 120px; left: auto; right: 0; transform: none; }
+/* leader line: the label is tied to its object, not floating */
+.hotLabel::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 2px; height: 14px; background: var(--gold); margin-left: -1px;
+}
+#hot-ink { left: 40px; top: 405px; width: 200px; height: 155px; }
+#hot-press { left: 1105px; top: 305px; width: 165px; height: 260px; }
+#hot-press .hotLabel { left: auto; right: 2px; transform: none; width: 132px; white-space: normal; text-align: center; line-height: 1.2; }
+#hot-ana { left: 130px; top: 130px; width: 260px; height: 430px; }
+#hot-ana .hotLabel { top: -42px; }
+
+/* ---- Ana's small speech bubble: left of her head, clear of the page ---- */
+#anaBubble {
+  position: absolute; left: 24px; top: 118px; z-index: 18;
+  background: var(--paper-bright); color: var(--ink);
+  font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 6px 12px; border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 3px 4px 0 rgba(30, 58, 95, 0.25);
+  max-width: 180px; text-align: center;
+}
+#anaBubble::after {
+  content: ""; position: absolute; right: -8px; bottom: 12px;
+  width: 14px; height: 14px; background: var(--paper-bright);
+  border-right: 2px solid var(--ink); border-top: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* ---- big gold MENDED stamps, one per mended page ---- */
+.bigStamp {
+  position: absolute; z-index: 32;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px; font-weight: 700; letter-spacing: 2px; color: var(--gold);
+  border: 4px solid var(--gold); border-radius: 8px;
+  padding: 6px 14px; background: rgba(251, 246, 232, 0.88);
+  box-shadow: 0 0 18px rgba(201, 162, 39, 0.5);
+  transform: rotate(-12deg); white-space: nowrap;
+}
+#stamp1 { left: 800px; top: 418px; }
+#stamp2 { left: 990px; top: 432px; transform: rotate(8deg); }
 
 /* ---- mended-page stack zones (clickable once a page is mended) ---- */
 .stackZone { position: absolute; z-index: 12; cursor: pointer; display: none; border-radius: 6px; }
 .stackZone:hover { outline: 3px solid var(--gold); outline-offset: 1px; background: rgba(201, 162, 39, 0.14); }
-#stack-river { left: 876px; top: 472px; width: 64px; height: 52px; }
-#stack-bridge { left: 944px; top: 475px; width: 64px; height: 52px; }
-#stack-bell { left: 1012px; top: 478px; width: 64px; height: 52px; }
+#stack-river { left: 1050px; top: 445px; width: 74px; height: 58px; }
+#stack-bridge { left: 1058px; top: 449px; width: 74px; height: 58px; }
+#stack-bell { left: 1066px; top: 453px; width: 74px; height: 58px; }
 
 /* ---- tooltip + cursor label ---- */
 #tooltip {
@@ -143,30 +197,32 @@ body {
   border: 2px solid var(--ink); border-radius: 8px;
   box-shadow: 3px 4px 0 rgba(30, 58, 95, 0.3); pointer-events: none;
 }
+/* big verb chip, one per shot, next to the active object */
 #cursorLabel {
   position: absolute; z-index: 45; pointer-events: none;
   background: var(--oxblood); color: var(--cream-text);
-  font-size: 20px; font-weight: 700; letter-spacing: 2px;
-  padding: 4px 12px; border-radius: 20px; border: 2px solid var(--cream-text);
+  font-size: 26px; font-weight: 700; letter-spacing: 2px;
+  padding: 8px 16px; border-radius: 24px; border: 2px solid var(--cream-text);
   transform: translate(18px, 18px); white-space: nowrap;
+  box-shadow: 0 0 16px rgba(122, 30, 30, 0.55);
 }
 
 /* ---- restored book (win overlay) ---- */
 #bookOverlay {
-  position: absolute; left: 360px; top: 150px; width: 560px; height: 360px; z-index: 35;
+  position: absolute; left: 380px; top: 165px; width: 520px; height: 340px; z-index: 35;
   background: var(--oxblood); color: #f3d98a;
   border: 6px solid var(--gold); border-radius: 10px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; cursor: pointer;
-  box-shadow: 0 0 60px rgba(201, 162, 39, 0.8), 10px 12px 0 rgba(30, 58, 95, 0.35);
+  box-shadow: 0 0 80px rgba(201, 162, 39, 0.9), 10px 12px 0 rgba(30, 58, 95, 0.35);
 }
-#bookTitle { font-family: Georgia, serif; font-size: 34px; font-weight: 700; letter-spacing: 2px; line-height: 1.3; padding: 0 30px; }
+#bookTitle { font-family: Georgia, serif; font-size: 32px; font-weight: 700; letter-spacing: 2px; line-height: 1.3; padding: 0 30px; }
 #endLine { margin-top: 34px; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--cream-text); }
 #endHint { margin-top: 14px; font-size: 20px; color: var(--cream-text); }
 
-/* ---- dialogue ---- */
+/* ---- dialogue (narrowed) ---- */
 #dialogue {
-  position: absolute; left: 180px; top: 566px; width: 920px; height: 76px; z-index: 20;
+  position: absolute; left: 280px; top: 568px; width: 720px; height: 74px; z-index: 20;
   background: var(--paper-bright); border: 3px solid var(--ink); border-radius: 10px;
   display: flex; align-items: center; gap: 16px; padding: 8px 18px;
   box-shadow: 4px 5px 0 rgba(30, 58, 95, 0.25);

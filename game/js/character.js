@@ -1,92 +1,165 @@
-// character.js — Ana, the bookbinder: round apron, spectacles, ink on her fingers.
-export function drawAna(ctx) {
-  const cx = 1128;
+// character.js — Ana, the bookbinder, big in the scene: round apron,
+// spectacles, grey bun, ink on her fingers. She sits at the desk,
+// left of the hero page, one arm reaching to hold it. Her mood follows
+// the stage: waiting, nodding, smiling, joyful.
+function anaMood(stage) {
+  if (stage === "S1") return "nod";
+  if (stage === "S2" || stage === "S3") return "smile";
+  if (stage === "S4") return "joy";
+  return "wait";
+}
+
+export function drawAna(ctx, state) {
+  const mood = anaMood(state ? state.stage : "S0");
+  const cx = 255;
+
+  // grounding shadow on the desk
+  ctx.fillStyle = "rgba(43, 24, 8, 0.25)";
+  ctx.beginPath();
+  ctx.ellipse(cx, 548, 130, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
   // dress, oxblood red, wide at the desk
   ctx.fillStyle = "#7a1e1e";
   ctx.beginPath();
-  ctx.moveTo(cx - 58, 300);
-  ctx.lineTo(cx - 34, 176);
-  ctx.lineTo(cx + 34, 176);
-  ctx.lineTo(cx + 58, 300);
+  ctx.moveTo(cx - 55, 258);
+  ctx.lineTo(cx + 55, 258);
+  ctx.lineTo(cx + 110, 560);
+  ctx.lineTo(cx - 110, 560);
   ctx.closePath();
   ctx.fill();
-  // round white apron
+
+  // round white apron, big enough to read at thumbnail size
   ctx.fillStyle = "#fbf6e8";
   ctx.beginPath();
-  ctx.ellipse(cx, 252, 62, 52, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, 400, 100, 96, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = "#d8cdb2";
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
   ctx.stroke();
   // apron straps
   ctx.strokeStyle = "#fbf6e8";
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 10;
   ctx.beginPath();
-  ctx.moveTo(cx - 26, 182);
-  ctx.lineTo(cx - 44, 222);
-  ctx.moveTo(cx + 26, 182);
-  ctx.lineTo(cx + 44, 222);
+  ctx.moveTo(cx - 42, 264);
+  ctx.lineTo(cx - 72, 330);
+  ctx.moveTo(cx + 42, 264);
+  ctx.lineTo(cx + 72, 330);
   ctx.stroke();
   // apron pocket with a pen
   ctx.fillStyle = "#e8dcc0";
-  ctx.fillRect(cx - 22, 252, 44, 30);
+  ctx.fillRect(cx - 34, 396, 68, 46);
   ctx.strokeStyle = "#1e3a5f";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(cx + 8, 252);
-  ctx.lineTo(cx + 14, 236);
+  ctx.moveTo(cx + 12, 396);
+  ctx.lineTo(cx + 22, 372);
   ctx.stroke();
-  // arms reaching to the desk
+
+  // arms: skin, round caps
   ctx.strokeStyle = "#e8b98a";
-  ctx.lineWidth = 13;
+  ctx.lineWidth = 16;
   ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(cx - 30, 200);
-  ctx.lineTo(cx - 66, 262);
-  ctx.moveTo(cx + 30, 200);
-  ctx.lineTo(cx + 62, 258);
-  ctx.stroke();
+  if (mood === "joy") {
+    // both arms raised in joy
+    ctx.beginPath();
+    ctx.moveTo(cx - 48, 292);
+    ctx.lineTo(cx - 108, 216);
+    ctx.moveTo(cx + 48, 292);
+    ctx.lineTo(cx + 104, 212);
+    ctx.stroke();
+  } else {
+    // left arm rests on the desk
+    ctx.beginPath();
+    ctx.moveTo(cx - 48, 292);
+    ctx.lineTo(cx - 92, 392);
+    ctx.lineTo(cx - 104, 452);
+    ctx.stroke();
+    // right arm reaches out to hold the hero page
+    ctx.beginPath();
+    ctx.moveTo(cx + 48, 292);
+    ctx.lineTo(cx + 120, 342);
+    ctx.lineTo(cx + 196, 388);
+    ctx.stroke();
+  }
   // ink on her fingers
   ctx.fillStyle = "#1e3a5f";
   ctx.beginPath();
-  ctx.arc(cx - 68, 264, 4, 0, Math.PI * 2);
-  ctx.arc(cx + 64, 260, 4, 0, Math.PI * 2);
+  if (mood === "joy") {
+    ctx.arc(cx - 110, 212, 6, 0, Math.PI * 2);
+    ctx.arc(cx + 106, 208, 6, 0, Math.PI * 2);
+  } else {
+    ctx.arc(cx - 106, 454, 6, 0, Math.PI * 2);
+    ctx.arc(cx + 198, 390, 6, 0, Math.PI * 2);
+  }
   ctx.fill();
+
   // head
   ctx.fillStyle = "#e8b98a";
   ctx.beginPath();
-  ctx.arc(cx, 128, 34, 0, Math.PI * 2);
+  ctx.arc(cx, 196, 46, 0, Math.PI * 2);
   ctx.fill();
-  // grey bun
+  // grey bun on top, side curls
   ctx.fillStyle = "#8d8578";
   ctx.beginPath();
-  ctx.arc(cx, 92, 16, 0, Math.PI * 2);
+  ctx.arc(cx, 148, 18, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(cx - 30, 108, 10, 0, Math.PI * 2);
-  ctx.arc(cx + 30, 108, 10, 0, Math.PI * 2);
+  ctx.arc(cx - 42, 164, 12, 0, Math.PI * 2);
+  ctx.arc(cx + 42, 164, 12, 0, Math.PI * 2);
   ctx.fill();
+
+  // eyes: dots while waiting, happy arcs when she smiles or nods
+  ctx.strokeStyle = "#1e3a5f";
+  ctx.lineWidth = 3;
+  if (mood === "wait") {
+    ctx.fillStyle = "#241c12";
+    ctx.beginPath();
+    ctx.arc(cx - 18, 192, 4, 0, Math.PI * 2);
+    ctx.arc(cx + 18, 192, 4, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.arc(cx - 18, 196, 8, Math.PI, 0);
+    ctx.arc(cx + 18, 196, 8, Math.PI, 0);
+    ctx.stroke();
+  }
   // spectacles: round frames with a glint
   ctx.strokeStyle = "#1e3a5f";
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(cx - 14, 128, 11, 0, Math.PI * 2);
-  ctx.arc(cx + 14, 128, 11, 0, Math.PI * 2);
-  ctx.moveTo(cx - 3, 128);
-  ctx.lineTo(cx + 3, 128);
+  ctx.arc(cx - 18, 194, 14, 0, Math.PI * 2);
+  ctx.arc(cx + 18, 194, 14, 0, Math.PI * 2);
+  ctx.moveTo(cx - 4, 194);
+  ctx.lineTo(cx + 4, 194);
   ctx.stroke();
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(cx - 20, 122);
-  ctx.lineTo(cx - 12, 130);
-  ctx.moveTo(cx + 8, 122);
-  ctx.lineTo(cx + 16, 130);
+  ctx.moveTo(cx - 26, 186);
+  ctx.lineTo(cx - 14, 198);
+  ctx.moveTo(cx + 10, 186);
+  ctx.lineTo(cx + 22, 198);
   ctx.stroke();
-  // warm smile
+
+  // mouth: small while waiting, wider as she warms up
   ctx.strokeStyle = "#7a1e1e";
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(cx, 144, 9, 0.15 * Math.PI, 0.85 * Math.PI);
-  ctx.stroke();
+  if (mood === "joy") {
+    ctx.fillStyle = "#7a1e1e";
+    ctx.beginPath();
+    ctx.arc(cx, 216, 12, 0, Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  } else if (mood === "smile") {
+    ctx.arc(cx, 214, 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  } else if (mood === "nod") {
+    ctx.arc(cx, 216, 11, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  } else {
+    ctx.arc(cx, 218, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  }
 }
