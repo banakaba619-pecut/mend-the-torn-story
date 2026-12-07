@@ -82,7 +82,7 @@ function paintReaderAtDoor(ctx) {
   ctx.fill();
   ctx.restore();
   // the reader: a small dark silhouette, head and shoulders and a book
-  // held to the chest, standing in the light — kept above the press
+  // held to the chest, standing in the glow — kept above the press
   // label, so the whole figure stays visible
   ctx.fillStyle = "#2a1a12";
   ctx.beginPath();

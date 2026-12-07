@@ -37,7 +37,7 @@ export function stateForShot(name) {
     return state;
   }
   if (name === "memory") {
-    // Dusk comes in and the window light takes over. Two pages mended,
+    // Dusk comes in and the window glow takes over. Two pages mended,
     // two gold stamps, the bell page lifted with its amber square
     // painted inside it, Ana smiling, the pen at the ink pot, and the
     // silk ribbon now in the pocket.

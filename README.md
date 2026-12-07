@@ -18,7 +18,7 @@ Old Ana keeps a workshop of paper, ink, and a binding press. A storybook has com
 
 ## The game
 
-- One painted workshop scene, drawn in code: a dark teal wall with a cool blue window and a sunbeam across the desk, Ana big at her desk in her tapered apron and dark shawl, one large torn page with its world painted inside it, a torn stack, an ink pot, the binding press, and a shut door on the right wall. The room darkens and warms as you mend — teal day, warm corner, amber dusk with the window light dominant — until it turns gold, the door opens, and the reader arrives.
+- One painted workshop scene, drawn in code: a dark teal wall with a cool blue window and a sunbeam across the desk, Ana big at her desk in her tapered apron and dark shawl, one large torn page with its world painted inside it, a torn stack, an ink pot, the binding press, and a shut door on the right wall. The room darkens and warms as you mend — teal day, warm corner, amber dusk with the window glow dominant — until it turns gold, the door opens, and the reader arrives.
 - Three hotspots that answer at once: the torn page, the ink pot, the binding press — each with a gold glow and a label tied to it by a line, plus Ana herself, who talks back (her bubble names her: "ANA — Ask me!"). The cursor names what each one does: READ, DIP, PRESS, TALK, SMOOTH.
 - A POCKET strip with two tools from the start — BONE FOLDER and POT OF INK (with its ink count, 3/3 down to EMPTY) — and a SILK RIBBON that joins them once the bridge page is mended.
 - A story-driven puzzle: the order comes from the story text, never from combining items. Every wrong click is a scolding with zero penalty — try again at once.

@@ -8,8 +8,8 @@ import { paintEnding } from "./ending.js";
 import { PAGE_ORDER } from "./memory.js";
 
 // One palette per stage: cool teal day, one warm corner, amber dusk with
-// the window light dominant, deeper dusk, gold. The wall is dark teal now,
-// so the warm light reads at thumbnail size instead of washing out.
+// the window glow dominant, deeper dusk, gold. The wall is dark teal now,
+// so the warm glow reads at thumbnail size instead of washing out.
 const PALETTES = {
   S0: { wall: "#23484c", trim: "#1a363a", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(190, 220, 240, 0.40)", beamCore: "rgba(220, 238, 250, 0.45)", overlay: null, glow: null, glowR: 0, beamWide: false },
   S1: { wall: "#2e5046", trim: "#23403a", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(255, 232, 170, 0.50)", beamCore: "rgba(255, 246, 210, 0.5)", overlay: "rgba(255, 190, 90, 0.14)", glow: "rgba(255, 210, 120, 0.45)", glowR: 220, beamWide: false },
@@ -58,7 +58,7 @@ function paintWindow(ctx, pal) {
   ctx.fill();
 }
 
-// The window's own halo: from S1 on, the light around the panes is the
+// The window's own halo: from S1 on, the glow around the panes is the
 // room's dominant warm source, and at dusk it owns the wall.
 function paintWindowGlow(ctx, pal) {
   if (!pal.glow) return;
@@ -326,7 +326,7 @@ export function paintScene(ctx, state) {
   paintDoor(ctx);
   paintDesk(ctx, pal);
   // The beam comes after the desk now: in v2 the desk covered it below
-  // y 290, leaving only a short strip on the wall. The light must lie
+  // y 290, leaving only a short strip on the wall. The beam must lie
   // across the desk to read as the room's dominant source.
   paintSunbeam(ctx, pal);
   paintStack(ctx, state);
