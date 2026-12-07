@@ -9,6 +9,7 @@ import { renderInventory } from "./inventory.js";
 import { attachHotspotHover, hoverOff } from "./hotspots.js";
 import { paintScene } from "./scene.js";
 import { stateForShot } from "./shots.js";
+import { setAnimTime } from "./anim.js";
 
 const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
@@ -16,6 +17,8 @@ const stage = document.getElementById("stage");
 
 const params = new URLSearchParams(window.location.search);
 const shotName = params.get("shot");
+// Shot mode freezes every animation: CSS motion off, canvas timer at 0.
+if (shotName) document.documentElement.classList.add("shot-mode");
 let state = shotName ? stateForShot(shotName) : createGameState();
 
 // Room each DOM hotspot belongs to: hidden in the other rooms.
@@ -170,6 +173,9 @@ function bindClicks() {
 }
 
 function loop() {
+  // Live play: the timer runs, so dust drifts, the glow breathes, Ana
+  // blinks. Shot mode: the timer stays at 0, so the frame is fixed.
+  setAnimTime(shotName ? 0 : performance.now() / 1000);
   paintScene(ctx, state);
   window.requestAnimationFrame(loop);
 }

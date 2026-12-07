@@ -3,6 +3,7 @@
 // it. The room stays visible around the book; nothing covers the scene.
 // And the door on the right wall stands open: the reader has arrived,
 // a small dark silhouette in the warm doorway — the payoff has a person.
+import { animT } from "./anim.js";
 const FLYING_PAGES = [
   { x: 210, y: 300, rot: -0.55, w: 92, h: 68 },
   { x: 1020, y: 270, rot: 0.42, w: 92, h: 68 },
@@ -14,9 +15,11 @@ const SPARKS = [
   [180, 380], [1080, 470], [640, 90], [520, 470], [760, 480],
 ];
 
-function drawFlyingPage(ctx, page) {
+function drawFlyingPage(ctx, page, i) {
+  // a gentle bob in live play; fixed at its base pose in shot mode
+  const bob = Math.sin(animT() * 1.2 + i * 1.4) * 3;
   const cx = page.x + page.w / 2;
-  const cy = page.y + page.h / 2;
+  const cy = page.y + page.h / 2 + bob;
   // motion trail toward the book at the centre, in absolute space
   ctx.save();
   ctx.strokeStyle = "rgba(201, 162, 39, 0.7)";
@@ -51,8 +54,11 @@ function drawFlyingPage(ctx, page) {
   ctx.restore();
 }
 
-function drawSpark(ctx, x, y) {
-  ctx.strokeStyle = "rgba(201, 162, 39, 0.9)";
+function drawSpark(ctx, x, y, i) {
+  // each spark twinkles on its own phase in live play; at the frozen
+  // timer the alpha is fixed per spark
+  const a = 0.55 + 0.45 * Math.sin(animT() * 2 + i * 1.3);
+  ctx.strokeStyle = `rgba(201, 162, 39, ${a.toFixed(3)})`;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(x - 7, y);
@@ -81,26 +87,68 @@ function paintReaderAtDoor(ctx) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-  // the reader: a small dark silhouette, head and shoulders and a book
-  // held to the chest, standing in the glow — kept above the press
-  // label, so the whole figure stays visible
+  // the reader: a small figure in a long coat with a red scarf, hair
+  // in a bun, holding a cream book to the chest, standing in the glow
+  // — kept above the press label, so the whole figure stays visible
   ctx.fillStyle = "#2a1a12";
+  // long coat, flaring to the doorway floor
   ctx.beginPath();
-  ctx.arc(1201, 150, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(1186, 178);
-  ctx.lineTo(1216, 178);
-  ctx.lineTo(1224, 252);
-  ctx.lineTo(1178, 252);
+  ctx.moveTo(1186, 172);
+  ctx.lineTo(1216, 172);
+  ctx.lineTo(1226, 258);
+  ctx.lineTo(1176, 258);
   ctx.closePath();
   ctx.fill();
-  // the book the reader carries, cream against the dark shape
+  // coat collar and brass buttons
+  ctx.fillStyle = "#3a2a18";
+  ctx.beginPath();
+  ctx.moveTo(1190, 172);
+  ctx.lineTo(1201, 184);
+  ctx.lineTo(1212, 172);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#c9a227";
+  for (const y of [196, 214, 232]) {
+    ctx.beginPath();
+    ctx.arc(1201, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // head with a bun, and a hint of a face turned toward the room
+  ctx.fillStyle = "#2a1a12";
+  ctx.beginPath();
+  ctx.arc(1201, 150, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(1201, 136, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e8b98a";
+  ctx.beginPath();
+  ctx.arc(1204, 152, 4, 0, Math.PI * 2);
+  ctx.fill();
+  // a red scarf around the neck, its end over the shoulder
+  ctx.fillStyle = "#7a1e1e";
+  ctx.fillRect(1188, 166, 26, 8);
+  ctx.beginPath();
+  ctx.moveTo(1210, 174);
+  ctx.lineTo(1220, 174);
+  ctx.lineTo(1218, 196);
+  ctx.lineTo(1208, 196);
+  ctx.closePath();
+  ctx.fill();
+  // the book the reader carries, cream against the dark shape, pages lined
   ctx.fillStyle = "#fbf6e8";
-  ctx.fillRect(1192, 206, 20, 14);
+  ctx.fillRect(1190, 206, 22, 16);
   ctx.strokeStyle = "#c9a227";
   ctx.lineWidth = 2;
-  ctx.strokeRect(1192, 206, 20, 14);
+  ctx.strokeRect(1190, 206, 22, 16);
+  ctx.strokeStyle = "#8a7a5c";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(1193, 211);
+  ctx.lineTo(1209, 211);
+  ctx.moveTo(1193, 216);
+  ctx.lineTo(1209, 216);
+  ctx.stroke();
 }
 
 /** Paint the solved-room transformation. Only runs on stage S4. */
@@ -118,6 +166,6 @@ export function paintEnding(ctx, state) {
   ctx.fillRect(320, 15, 640, 640);
   ctx.restore();
   paintReaderAtDoor(ctx);
-  for (const page of FLYING_PAGES) drawFlyingPage(ctx, page);
-  for (const [x, y] of SPARKS) drawSpark(ctx, x, y);
+  FLYING_PAGES.forEach((page, i) => drawFlyingPage(ctx, page, i));
+  SPARKS.forEach(([x, y], i) => drawSpark(ctx, x, y, i));
 }

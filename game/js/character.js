@@ -2,7 +2,10 @@
 // that reads as a garment (not a round plate), a dark shawl over her
 // shoulders, spectacles, grey bun, ink on her fingers. She sits at the
 // desk, left of the hero page, one arm reaching to hold it. Her mood
-// follows the stage: waiting, nodding, smiling, joyful.
+// follows the stage: waiting, nodding, smiling, joyful. In live play
+// she breathes and blinks; in shot mode the timer is 0, so she holds
+// her base pose.
+import { animT } from "./anim.js";
 function anaMood(stage) {
   if (stage === "S1") return "nod";
   if (stage === "S2" || stage === "S3") return "smile";
@@ -13,6 +16,8 @@ function anaMood(stage) {
 export function drawAna(ctx, state) {
   const mood = anaMood(state ? state.stage : "S0");
   const cx = 255;
+  const t = animT();
+  const blink = t > 0 && (t % 3.7) < 0.12;
 
   // grounding shadow on the desk
   ctx.fillStyle = "rgba(43, 24, 8, 0.25)";
@@ -20,7 +25,11 @@ export function drawAna(ctx, state) {
   ctx.ellipse(cx, 548, 130, 14, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // dress, oxblood red, wide at the desk
+  // a slow breath: the whole figure rises a breath in live play
+  ctx.save();
+  ctx.translate(0, Math.sin(t * 1.1) * 1.5);
+
+  // dress, oxblood red, wide at the desk, with fold shading
   ctx.fillStyle = "#7a1e1e";
   ctx.beginPath();
   ctx.moveTo(cx - 55, 258);
@@ -29,6 +38,23 @@ export function drawAna(ctx, state) {
   ctx.lineTo(cx - 110, 560);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 80, 300);
+  ctx.quadraticCurveTo(cx - 92, 430, cx - 84, 556);
+  ctx.moveTo(cx + 80, 300);
+  ctx.quadraticCurveTo(cx + 92, 430, cx + 84, 556);
+  ctx.stroke();
+  // hem stitch along the dress bottom
+  ctx.strokeStyle = "#c9a227";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.moveTo(cx - 102, 548);
+  ctx.lineTo(cx + 102, 548);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
   // tapered white apron: narrow at the shoulders, flaring to the desk,
   // with a dark outline — a garment, not a round plate
@@ -45,6 +71,17 @@ export function drawAna(ctx, state) {
   ctx.strokeStyle = "#2a2118";
   ctx.lineWidth = 4;
   ctx.stroke();
+  // apron fold lines, curving down from the waist
+  ctx.strokeStyle = "rgba(42, 33, 24, 0.18)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 40, 330);
+  ctx.quadraticCurveTo(cx - 52, 430, cx - 46, 520);
+  ctx.moveTo(cx + 40, 330);
+  ctx.quadraticCurveTo(cx + 52, 430, cx + 46, 520);
+  ctx.moveTo(cx, 340);
+  ctx.quadraticCurveTo(cx + 4, 430, cx, 520);
+  ctx.stroke();
   // dark shawl over her shoulders: a deep teal V across the chest, with
   // a gold pin — it breaks the white mass and says "person" at a glance
   ctx.fillStyle = "#1e3a4a";
@@ -56,6 +93,26 @@ export function drawAna(ctx, state) {
   ctx.lineTo(cx - 42, 356);
   ctx.closePath();
   ctx.fill();
+  // gold dots along the shawl edge
+  ctx.fillStyle = "#c9a227";
+  for (const [dx, dy] of [[-58, 300], [-46, 326], [58, 300], [46, 326], [-20, 348], [20, 348]]) {
+    ctx.beginPath();
+    ctx.arc(cx + dx, dy, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // a lace collar at the neck: a white band with rounded ends
+  ctx.fillStyle = "#fbf6e8";
+  ctx.fillRect(cx - 26, 254, 52, 10);
+  ctx.beginPath();
+  ctx.arc(cx - 26, 259, 5, 0, Math.PI * 2);
+  ctx.arc(cx + 26, 259, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#d8cdb2";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - 26, 254);
+  ctx.lineTo(cx + 26, 254);
+  ctx.stroke();
   ctx.fillStyle = "#c9a227";
   ctx.beginPath();
   ctx.arc(cx, 366, 6, 0, Math.PI * 2);
@@ -69,9 +126,14 @@ export function drawAna(ctx, state) {
   ctx.moveTo(cx + 42, 264);
   ctx.lineTo(cx + 72, 330);
   ctx.stroke();
-  // apron pocket with a pen
+  // apron pocket with a pen, stitched round the edge
   ctx.fillStyle = "#e8dcc0";
   ctx.fillRect(cx - 34, 396, 68, 46);
+  ctx.strokeStyle = "#8a7a5c";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 3]);
+  ctx.strokeRect(cx - 32, 398, 64, 42);
+  ctx.setLineDash([]);
   ctx.strokeStyle = "#1e3a5f";
   ctx.lineWidth = 4;
   ctx.beginPath();
@@ -105,7 +167,17 @@ export function drawAna(ctx, state) {
     ctx.lineTo(cx + 196, 388);
     ctx.stroke();
   }
-  // ink on her fingers
+  // ink on her fingers, with cream cuffs at the wrists
+  ctx.fillStyle = "#fbf6e8";
+  ctx.beginPath();
+  if (mood === "joy") {
+    ctx.arc(cx - 110, 212, 11, 0, Math.PI * 2);
+    ctx.arc(cx + 106, 208, 11, 0, Math.PI * 2);
+  } else {
+    ctx.arc(cx - 106, 454, 11, 0, Math.PI * 2);
+    ctx.arc(cx + 198, 390, 11, 0, Math.PI * 2);
+  }
+  ctx.fill();
   ctx.fillStyle = "#1e3a5f";
   ctx.beginPath();
   if (mood === "joy") {
@@ -122,7 +194,13 @@ export function drawAna(ctx, state) {
   ctx.beginPath();
   ctx.arc(cx, 196, 46, 0, Math.PI * 2);
   ctx.fill();
-  // grey bun on top, side curls
+  // blush on both cheeks
+  ctx.fillStyle = "rgba(200, 90, 90, 0.45)";
+  ctx.beginPath();
+  ctx.arc(cx - 30, 212, 7, 0, Math.PI * 2);
+  ctx.arc(cx + 30, 212, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // grey bun on top, side curls, and hair strands
   ctx.fillStyle = "#8d8578";
   ctx.beginPath();
   ctx.arc(cx, 148, 18, 0, Math.PI * 2);
@@ -131,11 +209,37 @@ export function drawAna(ctx, state) {
   ctx.arc(cx - 42, 164, 12, 0, Math.PI * 2);
   ctx.arc(cx + 42, 164, 12, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = "#6e675c";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, 148, 12, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.moveTo(cx - 42, 156);
+  ctx.quadraticCurveTo(cx - 48, 168, cx - 42, 176);
+  ctx.moveTo(cx + 42, 156);
+  ctx.quadraticCurveTo(cx + 48, 168, cx + 42, 176);
+  ctx.stroke();
+  // eyebrows above the spectacles
+  ctx.strokeStyle = "#6e675c";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx - 28, 172);
+  ctx.lineTo(cx - 10, 170);
+  ctx.moveTo(cx + 10, 170);
+  ctx.lineTo(cx + 28, 172);
+  ctx.stroke();
 
-  // eyes: dots while waiting, happy arcs when she smiles or nods
+  // eyes: dots while waiting, happy arcs when she smiles or nods —
+  // or shut lines during a blink
   ctx.strokeStyle = "#1e3a5f";
   ctx.lineWidth = 3;
-  if (mood === "wait") {
+  if (blink) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, 192);
+    ctx.lineTo(cx - 10, 192);
+    ctx.moveTo(cx + 10, 192);
+    ctx.lineTo(cx + 26, 192);
+    ctx.stroke();
+  } else if (mood === "wait") {
     ctx.fillStyle = "#241c12";
     ctx.beginPath();
     ctx.arc(cx - 18, 192, 4, 0, Math.PI * 2);
@@ -185,6 +289,7 @@ export function drawAna(ctx, state) {
     ctx.arc(cx, 218, 8, 0.15 * Math.PI, 0.85 * Math.PI);
     ctx.stroke();
   }
+  ctx.restore();
 }
 
 // Ivo, the ink-maker, at his table in the ink store: a younger man in
@@ -194,6 +299,8 @@ export function drawAna(ctx, state) {
 export function drawIvo(ctx, state) {
   const cx = 1050;
   const mood = state && state.hasRibbon ? "smile" : "wait";
+  const t = animT();
+  const blink = t > 0 && (t % 4.3) < 0.12;
 
   // grounding shadow on the floor
   ctx.fillStyle = "rgba(20, 16, 8, 0.3)";
@@ -201,7 +308,10 @@ export function drawIvo(ctx, state) {
   ctx.ellipse(cx, 552, 120, 13, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // coat, deep green, wide at the table
+  ctx.save();
+  ctx.translate(0, Math.sin(t * 1.1 + 1) * 1.5);
+
+  // coat, deep green, wide at the table, with fold shading
   ctx.fillStyle = "#2c4a34";
   ctx.beginPath();
   ctx.moveTo(cx - 52, 262);
@@ -210,6 +320,21 @@ export function drawIvo(ctx, state) {
   ctx.lineTo(cx - 104, 556);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 76, 300);
+  ctx.quadraticCurveTo(cx - 86, 430, cx - 80, 552);
+  ctx.moveTo(cx + 76, 300);
+  ctx.quadraticCurveTo(cx + 86, 430, cx + 80, 552);
+  ctx.stroke();
+  // brass buttons down the coat front
+  ctx.fillStyle = "#c9a227";
+  for (const y of [300, 340, 380]) {
+    ctx.beginPath();
+    ctx.arc(cx, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // apron, tan, narrower than the coat, with a dark outline
   ctx.fillStyle = "#d8c49a";
@@ -225,7 +350,20 @@ export function drawIvo(ctx, state) {
   ctx.strokeStyle = "#2a2118";
   ctx.lineWidth = 4;
   ctx.stroke();
-  // apron straps and a pocket with a cork
+  // apron fold lines and a stitched pocket edge
+  ctx.strokeStyle = "rgba(42, 33, 24, 0.18)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 36, 330);
+  ctx.quadraticCurveTo(cx - 46, 430, cx - 40, 520);
+  ctx.moveTo(cx + 36, 330);
+  ctx.quadraticCurveTo(cx + 46, 430, cx + 40, 520);
+  ctx.stroke();
+  ctx.strokeStyle = "#8a7a5c";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 3]);
+  ctx.strokeRect(cx - 28, 402, 56, 38);
+  ctx.setLineDash([]);
   ctx.strokeStyle = "#d8c49a";
   ctx.lineWidth = 9;
   ctx.beginPath();
@@ -253,6 +391,12 @@ export function drawIvo(ctx, state) {
   ctx.lineTo(cx + 92, 380);
   ctx.lineTo(cx + 100, 440);
   ctx.stroke();
+  // cream cuffs at both wrists, under the brush and the jar
+  ctx.fillStyle = "#fbf6e8";
+  ctx.beginPath();
+  ctx.arc(cx - 108, 436, 10, 0, Math.PI * 2);
+  ctx.arc(cx + 100, 440, 10, 0, Math.PI * 2);
+  ctx.fill();
   // the brush in his left hand
   ctx.strokeStyle = "#5d3a1e";
   ctx.lineWidth = 5;
@@ -264,41 +408,77 @@ export function drawIvo(ctx, state) {
   ctx.beginPath();
   ctx.arc(cx - 130, 388, 7, 0, Math.PI * 2);
   ctx.fill();
-  // the jar of blue ink in his right hand
+  // the jar of blue ink in his right hand, with a sheen streak
   ctx.fillStyle = "#1e3a5f";
   ctx.fillRect(cx + 84, 424, 34, 30);
   ctx.fillStyle = "#2c4f7c";
   ctx.fillRect(cx + 84, 424, 34, 8);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+  ctx.fillRect(cx + 88, 430, 4, 20);
 
   // head
   ctx.fillStyle = "#c98a5a";
   ctx.beginPath();
   ctx.arc(cx, 198, 44, 0, Math.PI * 2);
   ctx.fill();
-  // flat cap, dark green, with a small brim
+  // flat cap, dark green, with a small brim and stitching arcs
   ctx.fillStyle = "#24402e";
   ctx.beginPath();
   ctx.arc(cx, 176, 46, Math.PI, 0);
   ctx.fill();
   ctx.fillRect(cx - 46, 172, 92, 10);
   ctx.fillRect(cx + 30, 180, 34, 8);
-  // beard, short and dark
+  ctx.strokeStyle = "rgba(201, 162, 39, 0.6)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, 176, 34, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.moveTo(cx - 20, 176);
+  ctx.lineTo(cx - 20, 146);
+  ctx.moveTo(cx + 20, 176);
+  ctx.lineTo(cx + 20, 146);
+  ctx.stroke();
+  // beard, short and dark, with a mustache over the smile
   ctx.fillStyle = "#3a2a18";
   ctx.beginPath();
   ctx.arc(cx, 224, 26, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.closePath();
   ctx.fill();
-  // eyes and smile
-  ctx.fillStyle = "#241c12";
+  ctx.strokeStyle = "#3a2a18";
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.arc(cx - 17, 196, 4, 0, Math.PI * 2);
-  ctx.arc(cx + 17, 196, 4, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.moveTo(cx - 14, 214);
+  ctx.quadraticCurveTo(cx - 4, 208, cx, 214);
+  ctx.quadraticCurveTo(cx + 4, 208, cx + 14, 214);
+  ctx.stroke();
+  // eyebrows, and eyes — or shut lines during a blink
+  ctx.strokeStyle = "#3a2a18";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx - 27, 176);
+  ctx.lineTo(cx - 9, 174);
+  ctx.moveTo(cx + 9, 174);
+  ctx.lineTo(cx + 27, 176);
+  ctx.stroke();
+  if (blink) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 25, 196);
+    ctx.lineTo(cx - 9, 196);
+    ctx.moveTo(cx + 9, 196);
+    ctx.lineTo(cx + 25, 196);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = "#241c12";
+    ctx.beginPath();
+    ctx.arc(cx - 17, 196, 4, 0, Math.PI * 2);
+    ctx.arc(cx + 17, 196, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.strokeStyle = "#3a2a18";
   ctx.lineWidth = 3;
   ctx.beginPath();
   if (mood === "smile") ctx.arc(cx, 216, 13, 0.15 * Math.PI, 0.85 * Math.PI);
   else ctx.arc(cx, 218, 8, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.stroke();
+  ctx.restore();
 }
 

@@ -1,7 +1,9 @@
-/* MEND THE TORN STORY v3 — three rooms, branching talk, a second
+/* MEND THE TORN STORY v4 — three rooms, branching talk, a second
    character: each lifted page paints its own little world, the rooms
    warm from teal day to gold shot by shot, the objective rides in the
-   titlebar, and a reader arrives at the loft door when the story is whole. */
+   titlebar, and a reader arrives at the loft door when the story is whole.
+   v4 adds painted window landscapes, grain and props in every room,
+   livelier characters, and gentle ambient motion that freezes in shot mode. */
 :root {
   --paper: #f5efe0;
   --paper-bright: #fbf6e8;
@@ -28,6 +30,9 @@ body {
   overflow: hidden;
 }
 
+/* Shot mode: every CSS animation is off, so a still frame is fixed. */
+html.shot-mode * { animation: none !important; }
+
 #stage {
   position: relative;
   width: 1280px;
@@ -43,16 +48,16 @@ body {
 /* ---- top bar ---- */
 #titlebar {
   position: absolute; left: 0; top: 0; width: 1280px; height: 46px;
-  background: var(--ink); color: var(--cream-text);
+  background: linear-gradient(180deg, #274a6e 0%, var(--ink) 55%, #16304a 100%); color: var(--cream-text);
   display: flex; align-items: center; justify-content: space-between;
   z-index: 20; border-bottom: 3px solid var(--gold);
   padding: 0 18px;
 }
-#gameTitle { font-size: 22px; font-weight: 700; letter-spacing: 3px; white-space: nowrap; }
+#gameTitle { font-size: 22px; font-weight: 700; letter-spacing: 3px; white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
 /* the objective rides in the titlebar, always visible, never another bar */
 #objective {
-  color: #f3d98a; font-size: 19px; font-weight: 700; letter-spacing: 2px;
-  white-space: nowrap;
+  color: #f3d98a; font-size: 20px; font-weight: 700; letter-spacing: 2px;
+  white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 /* scene tabs: the three rooms, always visible in the titlebar */
 #sceneTabs { display: flex; gap: 8px; }
@@ -161,6 +166,11 @@ body {
 .hotspot {
   position: absolute; z-index: 15; cursor: pointer; border-radius: 10px;
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45), 0 0 22px rgba(201, 162, 39, 0.35);
+  animation: hotPulse 3.2s ease-in-out infinite;
+}
+@keyframes hotPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45), 0 0 22px rgba(201, 162, 39, 0.35); }
+  50% { box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.6), 0 0 30px rgba(201, 162, 39, 0.5); }
 }
 .hotspot:hover, .hotspot.hovered {
   outline: 4px solid var(--gold); outline-offset: 2px;
@@ -288,6 +298,11 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; cursor: pointer;
   box-shadow: 0 0 80px rgba(201, 162, 39, 0.9), 10px 12px 0 rgba(30, 58, 95, 0.35);
+  animation: bookPulse 2.8s ease-in-out infinite;
+}
+@keyframes bookPulse {
+  0%, 100% { box-shadow: 0 0 80px rgba(201, 162, 39, 0.9), 10px 12px 0 rgba(30, 58, 95, 0.35); }
+  50% { box-shadow: 0 0 110px rgba(255, 214, 110, 1), 10px 12px 0 rgba(30, 58, 95, 0.35); }
 }
 #bookTitle { font-family: Georgia, serif; font-size: 32px; font-weight: 700; letter-spacing: 2px; line-height: 1.3; padding: 0 30px; }
 #endLine { margin-top: 34px; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--cream-text); }
@@ -315,7 +330,7 @@ body {
 /* ---- dialogue (narrowed) ---- */
 #dialogue {
   position: absolute; left: 280px; top: 568px; width: 720px; height: 74px; z-index: 20;
-  background: var(--paper-bright); border: 3px solid var(--ink); border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf4 0%, var(--paper-bright) 100%); border: 3px solid var(--ink); border-radius: 10px;
   display: flex; align-items: center; gap: 16px; padding: 8px 18px;
   box-shadow: 4px 5px 0 rgba(30, 58, 95, 0.25);
 }
@@ -330,8 +345,9 @@ body {
 /* ---- inventory strip ---- */
 #pocket {
   position: absolute; left: 100px; top: 650px; width: 1080px; height: 62px; z-index: 20;
-  background: var(--ink); border: 3px solid var(--gold); border-radius: 10px;
+  background: linear-gradient(180deg, #274a6e 0%, var(--ink) 60%, #16304a 100%); border: 3px solid var(--gold); border-radius: 10px;
   display: flex; align-items: center; gap: 12px; padding: 6px 12px;
+  box-shadow: 0 4px 0 rgba(30, 58, 95, 0.4);
 }
 #pocketLabel { color: var(--cream-text); font-size: 22px; font-weight: 700; letter-spacing: 3px; }
 .invItem {
