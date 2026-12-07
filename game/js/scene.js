@@ -275,10 +275,10 @@ export function paintScene(ctx, state) {
   paintWindow(ctx, pal);
   paintSunbeam(ctx, pal);
   paintDesk(ctx, pal);
-  paintInkPot(ctx);
   paintStack(ctx, state);
   paintPress(ctx, state);
   drawAna(ctx, state);
+  paintInkPot(ctx);
   paintWarmWash(ctx, pal);
   paintEnding(ctx, state);
 }
