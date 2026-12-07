@@ -5,7 +5,7 @@
 // a small dark silhouette in the warm doorway — the payoff has a person.
 import { animT } from "./anim.js";
 const FLYING_PAGES = [
-  { x: 210, y: 300, rot: -0.55, w: 92, h: 68 },
+  { x: 210, y: 330, rot: -0.55, w: 92, h: 68 },
   { x: 1020, y: 270, rot: 0.42, w: 92, h: 68 },
   { x: 900, y: 150, rot: 0.18, w: 84, h: 62 },
 ];

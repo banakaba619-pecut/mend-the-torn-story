@@ -364,7 +364,7 @@ function paintDesk(ctx, pal) {
     ctx.stroke();
   }
   // desk props on the visible strips: a stack of bound books between
-  // Ana and the page, and a ruler with a pencil on the front edge
+  // Ana and the page
   const bookCols = ["#7a1e1e", "#1e3a5f", "#2c6ea8"];
   bookCols.forEach((c, i) => {
     const y = 344 - i * 13;
@@ -375,23 +375,6 @@ function paintDesk(ctx, pal) {
     ctx.fillStyle = "#c9a227";
     ctx.fillRect(416, y + 4, 10, 4);
   });
-  ctx.fillStyle = "#c9a227";
-  ctx.fillRect(384, 534, 84, 12);
-  ctx.fillStyle = "#8a6d1a";
-  for (let x = 392; x < 464; x += 8) ctx.fillRect(x, 534, 2, 6);
-  ctx.strokeStyle = "#c9bfa5";
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(380, 552);
-  ctx.lineTo(420, 540);
-  ctx.stroke();
-  ctx.fillStyle = "#1e3a5f";
-  ctx.beginPath();
-  ctx.moveTo(420, 540);
-  ctx.lineTo(430, 537);
-  ctx.lineTo(424, 544);
-  ctx.closePath();
-  ctx.fill();
   // a mug of brushes on the desk top, left of the press stand
   ctx.fillStyle = "#4a7a3a";
   ctx.fillRect(1058, 302, 40, 48);
@@ -792,14 +775,19 @@ function paintInkStore(ctx, pal, state) {
   ctx.fillRect(490, 390, 14, 76);
   ctx.fillStyle = "#a83a3a";
   ctx.fillRect(380, 396, 110, 10);
-  // ribbon trailing off the spool across the table
+  // ribbon trailing off the spool across the table, its end draped
+  // over the table's front edge instead of stopping in mid-air
+  ctx.save();
   ctx.strokeStyle = "#a83a3a";
   ctx.lineWidth = 8;
+  ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(490, 428);
   ctx.quadraticCurveTo(560, 448, 620, 440);
   ctx.quadraticCurveTo(680, 434, 720, 452);
+  ctx.quadraticCurveTo(736, 460, 730, 478);
   ctx.stroke();
+  ctx.restore();
   // the brush on the table, beside the spool, and a measuring tape
   // with a pair of scissors on the table's front edge
   ctx.strokeStyle = "#5d3a1e";
@@ -1064,16 +1052,23 @@ function paintLoft(ctx, pal, state) {
   ctx.fillRect(40, 580, 240, 66);
   ctx.fillStyle = "#a83a3a";
   ctx.fillRect(48, 588, 224, 50);
+  // woven stripes and three diamonds in a row, so the rug reads as
+  // patterned cloth, not an empty frame
+  ctx.fillStyle = "rgba(201, 162, 39, 0.35)";
+  ctx.fillRect(48, 596, 224, 3);
+  ctx.fillRect(48, 632, 224, 3);
   ctx.strokeStyle = "#c9a227";
   ctx.lineWidth = 2;
   ctx.strokeRect(48, 588, 224, 50);
-  ctx.beginPath();
-  ctx.moveTo(160, 588);
-  ctx.lineTo(176, 613);
-  ctx.lineTo(160, 638);
-  ctx.lineTo(144, 613);
-  ctx.closePath();
-  ctx.stroke();
+  for (const dx of [100, 160, 220]) {
+    ctx.beginPath();
+    ctx.moveTo(dx, 602);
+    ctx.lineTo(dx + 12, 614);
+    ctx.lineTo(dx, 626);
+    ctx.lineTo(dx - 12, 614);
+    ctx.closePath();
+    ctx.stroke();
+  }
   ctx.fillStyle = "#fbf6e8";
   ctx.save();
   ctx.translate(1080, 612);
@@ -1193,11 +1188,13 @@ function paintPressBig(ctx, state) {
     ctx.lineTo(1144, y);
     ctx.stroke();
   }
-  // long yellow lever, angled up-right, with a round knob — it sways
-  // a breath in live play and sits at its base angle in shot mode
+  // long yellow lever, angled down-left from the screw column, with a
+  // round knob — it stays inside the press frame, clear of the door,
+  // its label, and the flying pages, and sways a breath in live play,
+  // sitting at its base angle in shot mode
   const sway = Math.sin(animT() * 1.4) * 0.03;
-  const lvx = 109 * Math.cos(sway) + 120 * Math.sin(sway);
-  const lvy = 109 * Math.sin(sway) - 120 * Math.cos(sway);
+  const lvx = -91 * Math.cos(sway) - 60 * Math.sin(sway);
+  const lvy = -91 * Math.sin(sway) + 60 * Math.cos(sway);
   ctx.strokeStyle = "#c9a227";
   ctx.lineWidth = 16;
   ctx.lineCap = "round";
@@ -1205,9 +1202,19 @@ function paintPressBig(ctx, state) {
   ctx.moveTo(1131, 360);
   ctx.lineTo(1131 + lvx, 360 + lvy);
   ctx.stroke();
+  // a dark pivot bolt where the lever meets the screw column, so the
+  // lever reads as part of the press, not a loose bar
+  ctx.fillStyle = "#3a3a3a";
+  ctx.beginPath();
+  ctx.arc(1131, 360, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#c9a227";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // the knob at the lever's end
   ctx.fillStyle = "#c9a227";
   ctx.beginPath();
-  ctx.arc(1131 + lvx + 4, 360 + lvy - 4, 20, 0, Math.PI * 2);
+  ctx.arc(1131 + lvx, 360 + lvy, 16, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = "#6e4525";
   ctx.lineWidth = 2;

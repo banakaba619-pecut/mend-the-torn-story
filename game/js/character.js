@@ -13,9 +13,32 @@ function anaMood(stage) {
   return "wait";
 }
 
+/** A hand at the end of an arm: a skin palm with three small fingers
+ * fanning out along the arm's line, and a speck of ink on one finger.
+ * (hx, hy) is the palm, (jx, jy) the joint the arm comes from. */
+function drawHand(ctx, hx, hy, jx, jy) {
+  const ang = Math.atan2(hy - jy, hx - jx);
+  ctx.fillStyle = "#e8b98a";
+  ctx.beginPath();
+  ctx.arc(hx, hy, 10, 0, Math.PI * 2);
+  ctx.fill();
+  for (const off of [-0.45, 0, 0.45]) {
+    const a = ang + off;
+    ctx.beginPath();
+    ctx.arc(hx + Math.cos(a) * 12, hy + Math.sin(a) * 12, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#1e3a5f";
+  ctx.beginPath();
+  ctx.arc(hx + Math.cos(ang) * 13, hy + Math.sin(ang) * 13, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 export function drawAna(ctx, state) {
   const mood = anaMood(state ? state.stage : "S0");
-  const cx = 255;
+  // Ana stands a step to the left of the hero page, so her reaching
+  // hand clears the page edge instead of ending on it.
+  const cx = 225;
   const t = animT();
   const blink = t > 0 && (t % 3.7) < 0.12;
 
@@ -167,27 +190,16 @@ export function drawAna(ctx, state) {
     ctx.lineTo(cx + 196, 388);
     ctx.stroke();
   }
-  // ink on her fingers, with cream cuffs at the wrists
-  ctx.fillStyle = "#fbf6e8";
-  ctx.beginPath();
+  // hands at the ends of the arms: a skin palm with three small
+  // fingers fanning out along the arm's line, and a speck of ink on
+  // one finger. A filled palm, not a ring, so the hand reads as a hand.
   if (mood === "joy") {
-    ctx.arc(cx - 110, 212, 11, 0, Math.PI * 2);
-    ctx.arc(cx + 106, 208, 11, 0, Math.PI * 2);
+    drawHand(ctx, cx - 110, 212, cx - 48, 292);
+    drawHand(ctx, cx + 106, 208, cx + 48, 292);
   } else {
-    ctx.arc(cx - 106, 454, 11, 0, Math.PI * 2);
-    ctx.arc(cx + 198, 390, 11, 0, Math.PI * 2);
+    drawHand(ctx, cx - 106, 454, cx - 92, 392);
+    drawHand(ctx, cx + 198, 390, cx + 120, 342);
   }
-  ctx.fill();
-  ctx.fillStyle = "#1e3a5f";
-  ctx.beginPath();
-  if (mood === "joy") {
-    ctx.arc(cx - 110, 212, 6, 0, Math.PI * 2);
-    ctx.arc(cx + 106, 208, 6, 0, Math.PI * 2);
-  } else {
-    ctx.arc(cx - 106, 454, 6, 0, Math.PI * 2);
-    ctx.arc(cx + 198, 390, 6, 0, Math.PI * 2);
-  }
-  ctx.fill();
 
   // head
   ctx.fillStyle = "#e8b98a";
