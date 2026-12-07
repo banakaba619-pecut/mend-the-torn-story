@@ -186,3 +186,119 @@ export function drawAna(ctx, state) {
     ctx.stroke();
   }
 }
+
+// Ivo, the ink-maker, at his table in the ink store: a younger man in
+// a green apron and a flat cap, a brush in one hand, a jar of blue ink
+// in the other. He stands behind his table on the right of the room,
+// so the spool table and the shelves stay clear on the left.
+export function drawIvo(ctx, state) {
+  const cx = 1050;
+  const mood = state && state.hasRibbon ? "smile" : "wait";
+
+  // grounding shadow on the floor
+  ctx.fillStyle = "rgba(20, 16, 8, 0.3)";
+  ctx.beginPath();
+  ctx.ellipse(cx, 552, 120, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // coat, deep green, wide at the table
+  ctx.fillStyle = "#2c4a34";
+  ctx.beginPath();
+  ctx.moveTo(cx - 52, 262);
+  ctx.lineTo(cx + 52, 262);
+  ctx.lineTo(cx + 104, 556);
+  ctx.lineTo(cx - 104, 556);
+  ctx.closePath();
+  ctx.fill();
+
+  // apron, tan, narrower than the coat, with a dark outline
+  ctx.fillStyle = "#d8c49a";
+  ctx.beginPath();
+  ctx.moveTo(cx - 52, 306);
+  ctx.lineTo(cx + 52, 306);
+  ctx.lineTo(cx + 92, 500);
+  ctx.quadraticCurveTo(cx + 92, 524, cx + 66, 524);
+  ctx.lineTo(cx - 66, 524);
+  ctx.quadraticCurveTo(cx - 92, 524, cx - 92, 500);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "#2a2118";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  // apron straps and a pocket with a cork
+  ctx.strokeStyle = "#d8c49a";
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(cx - 38, 266);
+  ctx.lineTo(cx - 62, 326);
+  ctx.moveTo(cx + 38, 266);
+  ctx.lineTo(cx + 62, 326);
+  ctx.stroke();
+  ctx.fillStyle = "#b8a67e";
+  ctx.fillRect(cx - 30, 400, 60, 42);
+  ctx.fillStyle = "#8a5a33";
+  ctx.fillRect(cx - 8, 388, 16, 14);
+
+  // arms: left holds a brush up, right holds a jar of blue ink
+  ctx.strokeStyle = "#c98a5a";
+  ctx.lineWidth = 15;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(cx - 46, 296);
+  ctx.lineTo(cx - 96, 380);
+  ctx.lineTo(cx - 108, 436);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx + 46, 296);
+  ctx.lineTo(cx + 92, 380);
+  ctx.lineTo(cx + 100, 440);
+  ctx.stroke();
+  // the brush in his left hand
+  ctx.strokeStyle = "#5d3a1e";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(cx - 108, 436);
+  ctx.lineTo(cx - 128, 392);
+  ctx.stroke();
+  ctx.fillStyle = "#1e3a5f";
+  ctx.beginPath();
+  ctx.arc(cx - 130, 388, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // the jar of blue ink in his right hand
+  ctx.fillStyle = "#1e3a5f";
+  ctx.fillRect(cx + 84, 424, 34, 30);
+  ctx.fillStyle = "#2c4f7c";
+  ctx.fillRect(cx + 84, 424, 34, 8);
+
+  // head
+  ctx.fillStyle = "#c98a5a";
+  ctx.beginPath();
+  ctx.arc(cx, 198, 44, 0, Math.PI * 2);
+  ctx.fill();
+  // flat cap, dark green, with a small brim
+  ctx.fillStyle = "#24402e";
+  ctx.beginPath();
+  ctx.arc(cx, 176, 46, Math.PI, 0);
+  ctx.fill();
+  ctx.fillRect(cx - 46, 172, 92, 10);
+  ctx.fillRect(cx + 30, 180, 34, 8);
+  // beard, short and dark
+  ctx.fillStyle = "#3a2a18";
+  ctx.beginPath();
+  ctx.arc(cx, 224, 26, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.closePath();
+  ctx.fill();
+  // eyes and smile
+  ctx.fillStyle = "#241c12";
+  ctx.beginPath();
+  ctx.arc(cx - 17, 196, 4, 0, Math.PI * 2);
+  ctx.arc(cx + 17, 196, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#3a2a18";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (mood === "smile") ctx.arc(cx, 216, 13, 0.15 * Math.PI, 0.85 * Math.PI);
+  else ctx.arc(cx, 218, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+}
+

@@ -35,6 +35,21 @@ export function rememberAloud(state) {
   return "The story lives!";
 }
 
+/** What Ivo says aloud about his trade, in his own words. */
+export function ivoAloud(state) {
+  if (!state.mended.river) return "Ask me about ink!";
+  if (!state.hasRibbon) return "A ribbon for the bridge page!";
+  if (!state.hasKey) return "The brass key hangs here too.";
+  return "Ink, ribbon, and keys \u2014 done!";
+}
+
+/** The name of a room, for the scene tabs. */
+export function roomName(room) {
+  if (room === "inkstore") return "INK STORE";
+  if (room === "loft") return "LOFT";
+  return "WORKSHOP";
+}
+
 /** Ink count, folded into the POT OF INK item name: "3/3" down to EMPTY, one use per page. */
 export function inkMeterText(state) {
   if (state.ink <= 0) return "EMPTY";

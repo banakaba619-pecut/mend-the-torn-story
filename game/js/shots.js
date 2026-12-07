@@ -1,15 +1,17 @@
 // shots.js — deterministic ?shot= states for the four screenshots.
 // Each shot sets the exact game state, hover, and cursor label the
 // restage calls for, so every run renders the same pixels. No tooltip
-// on any shot: the cover is a scene, not a form.
+// on any shot: the cover is a scene, not a form. The four shots show
+// three different rooms plus the payoff.
 import { createGameState } from "./puzzle.js";
 
 /** Build the state for one named shot: cover, hotspot, memory, solved. */
 export function stateForShot(name) {
   const state = createGameState();
   if (name === "cover") {
-    // Cool teal day. One hero page, its river world painted inside it,
-    // Ana waiting, the torn stack shut. No floating verb chip on the
+    // Cool teal day in the workshop. One hero page, its river world
+    // painted inside it, Ana waiting, the torn stack shut, the scene
+    // tabs naming all three rooms. No floating verb chip on the
     // cover: the verb rides on the page tag ("TORN PAGE · READ").
     state.hover = "page-river";
     state.cursorText = "";
@@ -20,47 +22,57 @@ export function stateForShot(name) {
     return state;
   }
   if (name === "hotspot") {
-    // The river is mended; the bridge page is lifted, its green stone
-    // bridge painted inside it, its word written in thick blue ink, one
-    // big gold MENDED stamp, one corner warming.
+    // The ink store, after the river is mended: deep green shelves,
+    // the round amber window, Ivo at his table, the red silk spool
+    // waiting, and Ivo's three choices on show.
+    state.room = "inkstore";
     state.stage = "S1";
     state.mended.river = true;
-    state.held = "bridge";
-    state.written.bridge = true;
     state.ink = 2;
-    state.dialogueId = "D-RIVER";
+    state.dialogueId = "D-IVO-TALK";
+    state.choiceSet = "ivo";
+    state.hover = "spool";
+    state.cursorText = "\u2726 TAKE";
+    state.cursorX = 430;
+    state.cursorY = 440;
+    state.tooltipText = null;
+    return state;
+  }
+  if (name === "memory") {
+    // The loft, after the bridge is mended: warm brown beams, the big
+    // round roof window, the big press, the bell page lifted with its
+    // amber square painted inside it, ribbon and brass key in the
+    // pocket, two gold stamps on the table, Ana's words remembering
+    // the bridge.
+    state.room = "loft";
+    state.stage = "S2";
+    state.mended.river = true;
+    state.mended.bridge = true;
+    state.hasRibbon = true;
+    state.hasKey = true;
+    state.held = "bell";
+    state.written.bell = true;
+    state.ink = 1;
+    state.dialogueId = "D-BRIDGE";
     state.selectedTool = "folder";
+    state.hover = "page-bell";
     state.cursorText = "\u2261 SMOOTH";
     state.cursorX = 620;
     state.cursorY = 470;
     state.tooltipText = null;
     return state;
   }
-  if (name === "memory") {
-    // Dusk comes in and the window glow takes over. Two pages mended,
-    // two gold stamps, the bell page lifted with its amber square
-    // painted inside it, Ana smiling, the pen at the ink pot, and the
-    // silk ribbon now in the pocket.
-    state.stage = "S2";
-    state.mended.river = true;
-    state.mended.bridge = true;
-    state.held = "bell";
-    state.ink = 1;
-    state.dialogueId = "D-BRIDGE";
-    state.hover = "ink";
-    state.cursorText = "\u2712 DIP";
-    state.cursorX = 250;
-    state.cursorY = 480;
-    state.tooltipText = null;
-    return state;
-  }
   if (name === "solved") {
     // The room turns gold. The book glows at the centre, the pages fly
-    // back into it, Ana joyful, and the reader stands in the open door.
+    // back into it, Ana joyful in the loft, and the reader stands in
+    // the open door.
+    state.room = "loft";
     state.stage = "S4";
     state.mended.river = true;
     state.mended.bridge = true;
     state.mended.bell = true;
+    state.hasRibbon = true;
+    state.hasKey = true;
     state.ink = 0;
     state.dialogueId = "D-END";
     state.cursorText = "\u25c9 READ";

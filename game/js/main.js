@@ -1,9 +1,10 @@
 // main.js — boot and loop for MEND THE TORN STORY.
 // Wires clicks, hover, and keys to the puzzle, repaints the scene every
-// frame, and renders the DOM (dialogue, ledger, pages, pocket) from state.
-import { applyClick, createGameState, MISSING_WORDS, resetGame } from "./puzzle.js";
+// frame, and renders the DOM (dialogue, choices, pages, pocket) from state.
+import { applyClick, createGameState, MISSING_WORDS, pageRoom, resetGame } from "./puzzle.js";
 import { showDialogue } from "./dialogue.js";
-import { objectiveText, nextRequiredPage, rememberAloud } from "./memory.js";
+import { renderChoices } from "./choices.js";
+import { ivoAloud, objectiveText, nextRequiredPage, rememberAloud, roomName } from "./memory.js";
 import { renderInventory } from "./inventory.js";
 import { attachHotspotHover, hoverOff } from "./hotspots.js";
 import { paintScene } from "./scene.js";
@@ -17,18 +18,39 @@ const params = new URLSearchParams(window.location.search);
 const shotName = params.get("shot");
 let state = shotName ? stateForShot(shotName) : createGameState();
 
-/** Push the whole state into the DOM: dialogue, ledger, pages, pocket. */
+// Room each DOM hotspot belongs to: hidden in the other rooms.
+const HOTSPOT_ROOMS = {
+  "hot-ink": "workshop",
+  "hot-press": "loft",
+  "hot-ana": "workshop",
+  "hot-window": "workshop",
+  "hot-stand": "workshop",
+  "hot-ivo": "inkstore",
+  "hot-spool": "inkstore",
+  "hot-jars": "inkstore",
+  "hot-brush": "inkstore",
+  "hot-keyhook": "inkstore",
+  "hot-roofwin": "loft",
+  "hot-crate": "loft",
+  "hot-door": "loft",
+};
+
+/** Push the whole state into the DOM: dialogue, choices, pages, pocket. */
 function render() {
   showDialogue(state.dialogueId);
+  document.getElementById("speakerTag").textContent = state.room === "inkstore" ? "IVO" : "ANA";
+  renderChoices(state, render);
   stage.dataset.stage = state.stage;
+  stage.dataset.room = state.room;
   document.getElementById("objective").textContent = objectiveText(state);
   document.getElementById("anaBubble").textContent = "ANA \u2014 " + rememberAloud(state);
+  document.getElementById("ivoBubble").textContent = "IVO \u2014 " + ivoAloud(state);
   // On the cover the verb rides on the page tag itself, so no floating
   // chip is needed there: "TORN PAGE · READ" is one block, not two.
   const tag = document.querySelector("#page-river .pageTag");
   if (tag) tag.textContent = state.tagVerb ? "TORN PAGE \u00b7 " + state.tagVerb : "TORN PAGE";
-  document.getElementById("stamp1").hidden = !state.mended.river || state.stage === "S4";
-  document.getElementById("stamp2").hidden = !state.mended.bridge || state.stage === "S4";
+  document.getElementById("stamp1").hidden = !state.mended.river || state.stage === "S4" || state.room === "inkstore";
+  document.getElementById("stamp2").hidden = !state.mended.bridge || state.stage === "S4" || state.room === "inkstore";
   renderInventory(state);
   const next = nextRequiredPage(state);
   for (const page of ["river", "bridge", "bell"]) {
@@ -36,10 +58,12 @@ function render() {
     el.classList.toggle("mended", state.mended[page]);
     el.classList.toggle("held", state.held === page);
     el.classList.toggle("hovered", state.hover === "page-" + page);
-    // Only the page the story calls for shows: the rest wait, folded
-    // shut, in the torn stack by the press.
-    el.classList.toggle("stacked", state.held !== page && (state.mended[page] || page !== next));
-    document.getElementById("stack-" + page).style.display = state.mended[page] ? "block" : "none";
+    // Only the page the story calls for shows, and only in its own
+    // room: the rest wait, folded shut, in the torn stack by the press.
+    // A held page waits too while the player walks to another room.
+    const wrongRoom = pageRoom(page) !== state.room;
+    el.classList.toggle("stacked", wrongRoom || (state.held !== page && (state.mended[page] || page !== next)));
+    document.getElementById("stack-" + page).style.display = state.mended[page] && state.room === "workshop" ? "block" : "none";
     const word = el.querySelector(".blank, .filledWord");
     if (word) {
       if (state.written[page]) {
@@ -51,9 +75,21 @@ function render() {
       }
     }
   }
-  for (const hot of ["ink", "press", "ana"]) {
-    document.getElementById("hot-" + hot).classList.toggle("hovered", state.hover === hot);
+  for (const [id, room] of Object.entries(HOTSPOT_ROOMS)) {
+    const el = document.getElementById(id);
+    el.style.display = room === state.room ? "" : "none";
+    el.classList.toggle("hovered", state.hover === el.dataset.hot);
   }
+  document.getElementById("anaBubble").style.display = state.room === "workshop" ? "" : "none";
+  document.getElementById("ivoBubble").style.display = state.room === "inkstore" ? "" : "none";
+  for (const room of ["workshop", "inkstore", "loft"]) {
+    const tab = document.getElementById("tab-" + room);
+    tab.classList.toggle("active", state.room === room);
+    tab.classList.toggle("locked", room === "loft" && !state.hasKey);
+    tab.textContent = room === "loft" && !state.hasKey ? "LOFT \u00b7 LOCKED" : roomName(room);
+  }
+  document.getElementById("navPrev").style.visibility = state.room === "workshop" ? "hidden" : "visible";
+  document.getElementById("navNext").style.visibility = state.room === "loft" ? "hidden" : "visible";
   const tooltip = document.getElementById("tooltip");
   if (state.tooltipText) {
     tooltip.hidden = false;
@@ -96,7 +132,7 @@ function bindClicks() {
     document.getElementById("page-" + page).addEventListener("click", () => clickTarget("page-" + page));
     document.getElementById("stack-" + page).addEventListener("click", () => clickTarget("page-" + page));
   }
-  for (const hot of ["ink", "press", "ana"]) {
+  for (const hot of ["ink", "press", "ana", "ivo", "spool", "keyhook", "jars", "brush", "window", "stand", "roofwin", "crate", "door"]) {
     document.getElementById("hot-" + hot).addEventListener("click", () => clickTarget(hot));
   }
   document.getElementById("inv-folder").addEventListener("click", () => {
@@ -111,7 +147,16 @@ function bindClicks() {
     state.selectedTool = "ribbon";
     clickTarget("ribbon");
   });
+  document.getElementById("inv-key").addEventListener("click", () => {
+    state.selectedTool = "key";
+    clickTarget("key");
+  });
   document.getElementById("bookOverlay").addEventListener("click", () => clickTarget("book"));
+  for (const room of ["workshop", "inkstore", "loft"]) {
+    document.getElementById("tab-" + room).addEventListener("click", () => clickTarget("nav-" + room));
+  }
+  document.getElementById("navPrev").addEventListener("click", () => clickTarget("nav-prev"));
+  document.getElementById("navNext").addEventListener("click", () => clickTarget("nav-next"));
   stage.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     const el = event.target.closest("[data-hot], .page, .stackZone");

@@ -10,7 +10,10 @@
 <div id="stage">
   <canvas id="scene" width="1280" height="720"></canvas>
 
-  <header id="titlebar"><span id="gameTitle">MEND THE TORN STORY</span><span id="objective">MEND THE RIVER PAGE</span></header>
+  <header id="titlebar"><span id="gameTitle">MEND THE TORN STORY</span><nav id="sceneTabs" aria-label="Rooms"><button id="tab-workshop" class="navTab" type="button">WORKSHOP</button><button id="tab-inkstore" class="navTab" type="button">INK STORE</button><button id="tab-loft" class="navTab" type="button">LOFT</button></nav><span id="objective">MEND THE RIVER PAGE</span></header>
+
+  <button id="navPrev" class="navArrow" type="button" aria-label="Previous room">&#8249;</button>
+  <button id="navNext" class="navArrow" type="button" aria-label="Next room">&#8250;</button>
 
   <div id="page-bell" class="page" data-page="bell" role="button" tabindex="0" aria-label="Torn page, the bell">
     <div class="pageBody"><span class="sentence">The bell hung in the <span class="blank">____</span>.</span> <span class="sentence">Its ring called the village home.</span> <span class="sentence">Every window opened to hear it.</span></div>
@@ -35,9 +38,20 @@
   </div>
 
   <div id="hot-ink" class="hotspot" data-hot="ink" role="button" tabindex="0" aria-label="Ink pot"><span class="hotLabel">INK POT</span></div>
+  <div id="hot-window" class="hotspot" data-hot="window" role="button" tabindex="0" aria-label="Workshop window"><span class="hotLabel">WINDOW</span></div>
+  <div id="hot-stand" class="hotspot" data-hot="stand" role="button" tabindex="0" aria-label="Old press stand"><span class="hotLabel">PRESS STAND</span></div>
   <div id="hot-press" class="hotspot" data-hot="press" role="button" tabindex="0" aria-label="Binding press"><span class="hotLabel">BINDING PRESS</span></div>
   <div id="hot-ana" class="hotspot" data-hot="ana" role="button" tabindex="0" aria-label="Ana, the bookbinder"></div>
+  <div id="hot-ivo" class="hotspot" data-hot="ivo" role="button" tabindex="0" aria-label="Ivo, the ink-maker"></div>
+  <div id="hot-spool" class="hotspot" data-hot="spool" role="button" tabindex="0" aria-label="Silk ribbon spool"><span class="hotLabel">RIBBON SPOOL</span></div>
+  <div id="hot-jars" class="hotspot" data-hot="jars" role="button" tabindex="0" aria-label="Shelves of ink jars"><span class="hotLabel">INK JARS</span></div>
+  <div id="hot-brush" class="hotspot" data-hot="brush" role="button" tabindex="0" aria-label="Ivo's brush"><span class="hotLabel">BRUSH</span></div>
+  <div id="hot-keyhook" class="hotspot" data-hot="keyhook" role="button" tabindex="0" aria-label="Brass key on its hook"><span class="hotLabel">BRASS KEY</span></div>
+  <div id="hot-roofwin" class="hotspot" data-hot="roofwin" role="button" tabindex="0" aria-label="Round roof window"><span class="hotLabel">ROOF WINDOW</span></div>
+  <div id="hot-crate" class="hotspot" data-hot="crate" role="button" tabindex="0" aria-label="Crate of offcuts"><span class="hotLabel">CRATE</span></div>
+  <div id="hot-door" class="hotspot" data-hot="door" role="button" tabindex="0" aria-label="Reader's door"><span class="hotLabel">READER'S DOOR</span></div>
   <div id="anaBubble">Ask me!</div>
+  <div id="ivoBubble">Ask me about ink!</div>
   <div id="stamp1" class="bigStamp" hidden>MENDED &#10003;</div>
   <div id="stamp2" class="bigStamp" hidden>MENDED &#10003;</div>
   <div id="stack-river" class="stackZone" data-page="river" role="button" tabindex="0" aria-label="Mended river page, in the press stack"></div>
@@ -46,6 +60,7 @@
 
   <div id="tooltip" hidden></div>
   <div id="cursorLabel" hidden></div>
+  <div id="choices" hidden></div>
 
   <div id="bookOverlay" hidden>
     <div id="bookTitle">THE RIVER, THE BRIDGE, THE BELL</div>
@@ -59,6 +74,7 @@
     <button id="inv-folder" class="invItem" type="button"><span class="invIcon invFolderIcon"></span><span class="invName">BONE FOLDER</span><span class="invDesc">Smooths a page flat. Stamps it MENDED &#10003;.</span></button>
     <button id="inv-ink" class="invItem" type="button"><span class="invIcon invInkIcon"></span><span class="invName">POT OF INK &middot; 3/3</span><span class="invDesc">Blue ink for the missing words.</span></button>
     <button id="inv-ribbon" class="invItem" type="button" hidden><span class="invIcon invRibbonIcon"></span><span class="invName">SILK RIBBON</span><span class="invDesc">A bookmark Ana pressed into your hand.</span></button>
+    <button id="inv-key" class="invItem" type="button" hidden><span class="invIcon invKeyIcon"></span><span class="invName">BRASS KEY</span><span class="invDesc">Opens the loft door, up the stairs.</span></button>
   </div>
 </div>
 <script type="module" src="js/main.js"></script>

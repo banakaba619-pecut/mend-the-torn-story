@@ -4,9 +4,20 @@ import { cursorLabelFor, tooltipFor } from "./cursor.js";
 const TOOLTIP_SPOTS = {
   "page-river": [500, 130],
   "page-bridge": [500, 120],
-  "page-bell": [500, 120],
+  "page-bell": [420, 120],
   "ink": [260, 380],
-  "press": [980, 320],
+  "press": [900, 300],
+  "ana": [420, 180],
+  "ivo": [820, 180],
+  "spool": [560, 380],
+  "keyhook": [820, 180],
+  "jars": [120, 300],
+  "brush": [680, 420],
+  "window": [280, 220],
+  "stand": [980, 320],
+  "roofwin": [400, 210],
+  "crate": [300, 420],
+  "door": [1000, 300],
 };
 
 /** Show the hover state for a target: label, tooltip, and glow. */
@@ -34,19 +45,28 @@ export function hoverOff(state) {
 export function attachHotspotHover(state, refresh) {
   const stage = document.getElementById("stage");
   stage.addEventListener("mouseover", (event) => {
-    const el = event.target.closest("[data-hot], .page, .invItem, #bookOverlay, .stackZone");
+    const el = event.target.closest("[data-hot], .page, .invItem, #bookOverlay, .stackZone, .navTab, .navArrow");
     if (!el) return;
     if (el.classList.contains("stackZone")) {
       state.hover = "page-" + el.dataset.page;
       state.cursorText = "READ";
       state.tooltipText = null;
     } else if (el.classList.contains("invItem")) {
-      state.hover = el.id === "inv-folder" ? "folder" : el.id === "inv-ribbon" ? "ribbon" : "ink";
+      const map = { "inv-folder": "folder", "inv-ribbon": "ribbon", "inv-key": "key" };
+      state.hover = map[el.id] || "ink";
       state.cursorText = cursorLabelFor(state.hover);
       state.tooltipText = null;
     } else if (el.id === "bookOverlay") {
       state.hover = "book";
       state.cursorText = "READ";
+      state.tooltipText = null;
+    } else if (el.classList.contains("navTab")) {
+      state.hover = null;
+      state.cursorText = "";
+      state.tooltipText = null;
+    } else if (el.classList.contains("navArrow")) {
+      state.hover = null;
+      state.cursorText = "";
       state.tooltipText = null;
     } else if (el.classList.contains("page")) {
       hoverOn(state, "page-" + el.dataset.page);
@@ -56,7 +76,7 @@ export function attachHotspotHover(state, refresh) {
     refresh();
   });
   stage.addEventListener("mouseout", (event) => {
-    const el = event.target.closest("[data-hot], .page, .invItem, #bookOverlay, .stackZone");
+    const el = event.target.closest("[data-hot], .page, .invItem, #bookOverlay, .stackZone, .navTab, .navArrow");
     if (!el) return;
     if (el.contains(event.relatedTarget)) return;
     hoverOff(state);

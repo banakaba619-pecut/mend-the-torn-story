@@ -1,7 +1,7 @@
-/* MEND THE TORN STORY v2b — restaged workshop, midpack-hardened: each
-   lifted page paints its own little world, the room darkens to teal and
-   warms to gold shot by shot, the objective rides in the titlebar, and
-   a reader arrives at the door when the story is whole. */
+/* MEND THE TORN STORY v3 — three rooms, branching talk, a second
+   character: each lifted page paints its own little world, the rooms
+   warm from teal day to gold shot by shot, the objective rides in the
+   titlebar, and a reader arrives at the loft door when the story is whole. */
 :root {
   --paper: #f5efe0;
   --paper-bright: #fbf6e8;
@@ -44,16 +44,38 @@ body {
 #titlebar {
   position: absolute; left: 0; top: 0; width: 1280px; height: 46px;
   background: var(--ink); color: var(--cream-text);
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: space-between;
   z-index: 20; border-bottom: 3px solid var(--gold);
+  padding: 0 18px;
 }
-#gameTitle { font-size: 26px; font-weight: 700; letter-spacing: 4px; }
+#gameTitle { font-size: 22px; font-weight: 700; letter-spacing: 3px; white-space: nowrap; }
 /* the objective rides in the titlebar, always visible, never another bar */
 #objective {
-  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-  color: #f3d98a; font-size: 20px; font-weight: 700; letter-spacing: 2px;
+  color: #f3d98a; font-size: 19px; font-weight: 700; letter-spacing: 2px;
   white-space: nowrap;
 }
+/* scene tabs: the three rooms, always visible in the titlebar */
+#sceneTabs { display: flex; gap: 8px; }
+.navTab {
+  background: transparent; color: var(--cream-text);
+  font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 2px;
+  padding: 5px 12px; border-radius: 16px; border: 2px solid rgba(245, 239, 224, 0.5);
+  cursor: pointer; white-space: nowrap;
+}
+.navTab:hover { border-color: var(--gold); }
+.navTab.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.navTab.locked { opacity: 0.55; }
+/* edge arrows: walk between rooms in order */
+.navArrow {
+  position: absolute; top: 320px; z-index: 26;
+  width: 44px; height: 64px;
+  background: var(--ink); color: var(--gold);
+  font-size: 34px; font-weight: 700; line-height: 1;
+  border: 2px solid var(--gold); border-radius: 8px; cursor: pointer;
+}
+.navArrow:hover { background: #2c4f7c; }
+#navPrev { left: 6px; }
+#navNext { right: 6px; }
 
 /* ---- chips ---- */
 .chip {
@@ -117,6 +139,9 @@ body {
   width: 2px; height: 12px; background: var(--gold); margin-left: -1px;
 }
 #page-bell, #page-river, #page-bridge { left: 460px; top: 100px; width: 590px; min-height: 400px; }
+/* in the loft the hero page sits left of the big press, clear of it */
+#stage[data-room="loft"] #page-bell, #stage[data-room="loft"] #page-river, #stage[data-room="loft"] #page-bridge { left: 380px; z-index: 18; }
+#stage[data-room="loft"] .page.held { left: 380px !important; width: 600px !important; }
 .page.held {
   left: 430px !important; top: 85px !important; width: 640px !important;
   min-height: 440px; padding: 30px 28px 18px;
@@ -153,10 +178,30 @@ body {
   content: ""; position: absolute; left: 50%; top: 100%;
   width: 2px; height: 14px; background: var(--gold); margin-left: -1px;
 }
+/* labels that would hide under the titlebar sit below their object */
+#hot-window .hotLabel, #hot-roofwin .hotLabel, #hot-door .hotLabel, #hot-keyhook .hotLabel, #hot-crate .hotLabel { top: auto; bottom: -42px; }
+#hot-window .hotLabel::after, #hot-roofwin .hotLabel::after, #hot-door .hotLabel::after, #hot-keyhook .hotLabel::after, #hot-crate .hotLabel::after { top: auto; bottom: 100%; }
+#hot-door .hotLabel { left: auto; right: 0; transform: none; }
+#hot-roofwin .hotLabel { left: 0; transform: none; }
+/* the big press label sits below the press, clear of the door label */
+#hot-press .hotLabel { top: auto; bottom: -42px; }
+#hot-press .hotLabel::after { top: auto; bottom: 100%; }
+/* at the win the book owns the centre: two labels would cross it or Ana */
+#stage[data-stage="S4"] #hot-roofwin .hotLabel, #stage[data-stage="S4"] #hot-press .hotLabel { display: none; }
 #hot-ink { left: 40px; top: 405px; width: 170px; height: 155px; }
-#hot-press { left: 1105px; top: 305px; width: 165px; height: 260px; }
+#hot-window { left: 30px; top: 56px; width: 220px; height: 144px; }
+#hot-stand { left: 1105px; top: 305px; width: 165px; height: 260px; }
+#hot-press { left: 975px; top: 290px; width: 290px; height: 290px; }
 #hot-press .hotLabel { left: auto; right: 2px; transform: none; width: 132px; white-space: normal; text-align: center; line-height: 1.2; }
 #hot-ana { left: 210px; top: 130px; width: 180px; height: 430px; }
+#hot-ivo { left: 950px; top: 150px; width: 200px; height: 400px; }
+#hot-spool { left: 300px; top: 380px; width: 220px; height: 160px; }
+#hot-jars { left: 40px; top: 120px; width: 520px; height: 180px; }
+#hot-brush { left: 560px; top: 420px; width: 160px; height: 80px; }
+#hot-keyhook { left: 720px; top: 150px; width: 90px; height: 120px; }
+#hot-roofwin { left: 180px; top: 50px; width: 200px; height: 130px; }
+#hot-crate { left: 80px; top: 430px; width: 200px; height: 130px; }
+#hot-door { left: 1148px; top: 62px; width: 106px; height: 210px; }
 /* Ana's label is her bubble now: "ANA — Ask me!" names her and speaks. */
 
 /* ---- Ana's small speech bubble: left of her head, clear of the page ---- */
@@ -175,6 +220,22 @@ body {
   transform: rotate(45deg);
 }
 
+/* ---- Ivo's small speech bubble: left of his head, clear of the shelves ---- */
+#ivoBubble {
+  position: absolute; left: 740px; top: 108px; z-index: 18;
+  background: var(--paper-bright); color: var(--ink);
+  font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 6px 12px; border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 3px 4px 0 rgba(30, 58, 95, 0.25);
+  max-width: 200px; text-align: center;
+}
+#ivoBubble::after {
+  content: ""; position: absolute; right: -8px; bottom: 12px;
+  width: 14px; height: 14px; background: var(--paper-bright);
+  border-right: 2px solid var(--ink); border-top: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
 /* ---- big gold MENDED stamps, one per mended page ---- */
 .bigStamp {
   position: absolute; z-index: 32; pointer-events: none;
@@ -187,6 +248,9 @@ body {
 }
 #stamp1 { left: 800px; top: 472px; }
 #stamp2 { left: 990px; top: 486px; transform: rotate(8deg); }
+/* in the loft the stamps sit on the left wall, stacked, clear of the page */
+#stage[data-room="loft"] #stamp1 { left: 70px; top: 310px; }
+#stage[data-room="loft"] #stamp2 { left: 70px; top: 388px; }
 
 /* ---- mended-page stack zones (clickable once a page is mended) ---- */
 .stackZone { position: absolute; z-index: 12; cursor: pointer; display: none; border-radius: 6px; }
@@ -226,6 +290,25 @@ body {
 #endLine { margin-top: 34px; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--cream-text); }
 #endHint { margin-top: 14px; font-size: 20px; color: var(--cream-text); }
 
+/* ---- dialogue choices: a visible row of questions above the dialogue ---- */
+#choices {
+  position: absolute; left: 280px; top: 514px; width: 720px; min-height: 44px; z-index: 30;
+  display: flex; align-items: center; gap: 8px;
+}
+.choiceTag {
+  color: var(--cream-text); background: var(--oxblood);
+  font-size: 17px; font-weight: 700; letter-spacing: 1px;
+  padding: 6px 10px; border-radius: 6px; border: 2px solid var(--gold);
+  white-space: nowrap;
+}
+.choiceBtn {
+  background: var(--paper-bright); color: var(--ink);
+  font-family: inherit; font-size: 17px; font-weight: 700;
+  padding: 7px 12px; border-radius: 8px; border: 2px solid var(--ink);
+  cursor: pointer; white-space: nowrap;
+}
+.choiceBtn:hover { border-color: var(--gold); background: #ffe9a8; }
+
 /* ---- dialogue (narrowed) ---- */
 #dialogue {
   position: absolute; left: 280px; top: 568px; width: 720px; height: 74px; z-index: 20;
@@ -243,7 +326,7 @@ body {
 
 /* ---- inventory strip ---- */
 #pocket {
-  position: absolute; left: 180px; top: 650px; width: 920px; height: 62px; z-index: 20;
+  position: absolute; left: 100px; top: 650px; width: 1080px; height: 62px; z-index: 20;
   background: var(--ink); border: 3px solid var(--gold); border-radius: 10px;
   display: flex; align-items: center; gap: 12px; padding: 6px 12px;
 }
@@ -268,3 +351,4 @@ body {
 .invFolderIcon { background: #e8dcc0; border: 2px solid var(--ink); border-radius: 14px 4px 14px 4px; }
 .invInkIcon { background: var(--ink); border-radius: 6px 6px 12px 12px; border: 2px solid #0f2038; }
 .invRibbonIcon { background: #c9a227; border-radius: 4px; border: 2px solid #8a6d1a; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.invKeyIcon { background: #c9a227; border-radius: 50% 50% 4px 4px; border: 2px solid #8a6d1a; }
