@@ -6,6 +6,7 @@ const TOOLTIP_SPOTS = {
   "page-bridge": [500, 120],
   "page-bell": [420, 120],
   "ink": [260, 380],
+  "inkwell": [420, 300],
   "press": [900, 300],
   "ana": [420, 180],
   "ivo": [820, 180],

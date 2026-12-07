@@ -33,6 +33,7 @@ const HOTSPOT_ROOMS = {
   "hot-roofwin": "loft",
   "hot-crate": "loft",
   "hot-door": "loft",
+  "hot-inkwell": "loft",
 };
 
 /** Push the whole state into the DOM: dialogue, choices, pages, pocket. */
@@ -132,7 +133,7 @@ function bindClicks() {
     document.getElementById("page-" + page).addEventListener("click", () => clickTarget("page-" + page));
     document.getElementById("stack-" + page).addEventListener("click", () => clickTarget("page-" + page));
   }
-  for (const hot of ["ink", "press", "ana", "ivo", "spool", "keyhook", "jars", "brush", "window", "stand", "roofwin", "crate", "door"]) {
+  for (const hot of ["ink", "inkwell", "press", "ana", "ivo", "spool", "keyhook", "jars", "brush", "window", "stand", "roofwin", "crate", "door"]) {
     document.getElementById("hot-" + hot).addEventListener("click", () => clickTarget(hot));
   }
   document.getElementById("inv-folder").addEventListener("click", () => {

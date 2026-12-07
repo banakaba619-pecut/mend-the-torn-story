@@ -182,6 +182,7 @@ body {
 #hot-window .hotLabel, #hot-roofwin .hotLabel, #hot-door .hotLabel, #hot-keyhook .hotLabel, #hot-crate .hotLabel { top: auto; bottom: -42px; }
 #hot-window .hotLabel::after, #hot-roofwin .hotLabel::after, #hot-door .hotLabel::after, #hot-keyhook .hotLabel::after, #hot-crate .hotLabel::after { top: auto; bottom: 100%; }
 #hot-door .hotLabel { left: auto; right: 0; transform: none; }
+#hot-inkwell .hotLabel { left: auto; right: 0; transform: none; }
 #hot-roofwin .hotLabel { left: 0; transform: none; }
 /* the big press label sits below the press, clear of the door label */
 #hot-press .hotLabel { top: auto; bottom: -42px; }
@@ -202,11 +203,13 @@ body {
 #hot-roofwin { left: 180px; top: 50px; width: 200px; height: 130px; }
 #hot-crate { left: 80px; top: 430px; width: 200px; height: 130px; }
 #hot-door { left: 1148px; top: 62px; width: 106px; height: 210px; }
+#hot-inkwell { left: 292px; top: 288px; width: 84px; height: 80px; }
 /* Ana's label is her bubble now: "ANA — Ask me!" names her and speaks. */
 
-/* ---- Ana's small speech bubble: left of her head, clear of the page ---- */
+/* ---- Ana's small speech bubble: below the window, left of Ana,
+   clear of the window panes and the page ---- */
 #anaBubble {
-  position: absolute; left: 16px; top: 118px; z-index: 18;
+  position: absolute; left: 16px; top: 250px; z-index: 18;
   background: var(--paper-bright); color: var(--ink);
   font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
   padding: 6px 12px; border: 2px solid var(--ink); border-radius: 12px;

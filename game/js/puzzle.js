@@ -167,7 +167,7 @@ const FLAVOR_DIALOGUE = {
 
 /**
  * One click, by target name: page-river, page-bridge, page-bell, ink,
- * folder, press, ana, ivo, book, ribbon, key, spool, nav-*, and the
+ * inkwell, folder, press, ana, ivo, book, ribbon, key, spool, nav-*, and the
  * flavor spots (window, stand, jars, brush, roofwin, crate, door).
  * Wrong-order clicks scold and cost nothing.
  */
@@ -194,6 +194,7 @@ export function applyClick(state, target) {
   if (target === "keyhook") { state.choiceSet = null; takeKey(state); return; }
   if (target === "book" || target === "press") { state.choiceSet = null; clickPress(state); return; }
   if (target === "ink") { state.choiceSet = null; useInk(state); return; }
+  if (target === "inkwell") { state.choiceSet = null; useInk(state); return; }
   if (target === "folder") { state.choiceSet = null; useFolder(state); return; }
   if (target === "page-river") { state.choiceSet = null; clickPage(state, "river"); return; }
   if (target === "page-bridge") { state.choiceSet = null; clickPage(state, "bridge"); return; }

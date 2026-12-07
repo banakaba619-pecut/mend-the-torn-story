@@ -439,7 +439,7 @@ function paintInkStore(ctx, pal, state) {
 }
 
 // ---- the loft: warm brown beams, a big round roof window, the big
-// press, a crate of offcuts, and the reader's door. ----
+// press, a crate of offcuts, a shelf with an inkwell, and the reader's door. ----
 function paintLoft(ctx, pal, state) {
   ctx.fillStyle = pal.wall;
   ctx.fillRect(0, 0, 1280, 520);
@@ -539,8 +539,62 @@ function paintLoft(ctx, pal, state) {
   ctx.lineTo(180, 440);
   ctx.closePath();
   ctx.fill();
+  paintInkwellLoft(ctx);
   paintPressBig(ctx, state);
   if (state.stage === "S4") drawAna(ctx, state);
+}
+
+// The loft inkwell: a small shelf on the left wall, between the
+// stamps and the hero page, with a blue bottle and a quill. It dips
+// the bell page exactly like the pot in the workshop, so the ritual
+// never needs the pocket button alone.
+function paintInkwellLoft(ctx) {
+  // shelf board with a pale top edge and two small brackets
+  ctx.fillStyle = "#6e5238";
+  ctx.fillRect(292, 350, 84, 10);
+  ctx.fillStyle = "#8a6d4a";
+  ctx.fillRect(292, 350, 84, 4);
+  ctx.fillStyle = "#4a3220";
+  ctx.fillRect(300, 360, 8, 10);
+  ctx.fillRect(360, 360, 8, 10);
+  // the bottle: dark blue glass, gold band, pale cork
+  ctx.save();
+  ctx.shadowColor = "#c9a227";
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = "#1e3a5f";
+  ctx.beginPath();
+  ctx.moveTo(324, 314);
+  ctx.lineTo(324, 338);
+  ctx.quadraticCurveTo(324, 350, 336, 350);
+  ctx.lineTo(340, 350);
+  ctx.quadraticCurveTo(352, 350, 352, 338);
+  ctx.lineTo(352, 314);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "#2c4f7c";
+  ctx.beginPath();
+  ctx.ellipse(338, 314, 14, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#c9a227";
+  ctx.fillRect(324, 318, 28, 4);
+  ctx.fillStyle = "#c9bfa5";
+  ctx.fillRect(332, 302, 12, 12);
+  ctx.fillStyle = "#8a7a5c";
+  ctx.fillRect(332, 302, 12, 3);
+  // quill leaning on the shelf, its tip in the blue
+  ctx.strokeStyle = "#fbf6e8";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(356, 348);
+  ctx.lineTo(370, 312);
+  ctx.stroke();
+  ctx.strokeStyle = "#1e3a5f";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(356, 348);
+  ctx.lineTo(370, 312);
+  ctx.stroke();
 }
 
 // The binding press, big, in the loft: posts, beams, screw column, a
