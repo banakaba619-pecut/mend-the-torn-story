@@ -89,11 +89,11 @@ body {
   padding: 4px 12px; border-radius: 6px; border: 2px solid var(--gold);
   white-space: nowrap;
 }
-#page-bell { left: 145px; top: 291px; width: 260px; min-height: 208px; }
+#page-bell { left: 145px; top: 246px; width: 260px; min-height: 208px; }
 #page-river { left: 370px; top: 200px; width: 520px; min-height: 300px; padding: 26px 24px 16px; }
 #page-river .pageBody { font-size: 32px; }
 #page-river .pageFooter { font-size: 21px; }
-#page-bridge { left: 860px; top: 291px; width: 280px; min-height: 208px; }
+#page-bridge { left: 860px; top: 246px; width: 280px; min-height: 208px; }
 .page.held {
   left: 360px !important; top: 148px !important; width: 560px !important;
   min-height: 340px; padding: 30px 28px 18px;
