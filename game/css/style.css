@@ -209,7 +209,10 @@ html.shot-mode * { animation: none !important; }
 #hot-press .hotLabel::after { top: auto; bottom: 100%; }
 /* at the win the book owns the centre: three labels would cross it or Ana */
 #stage[data-stage="S4"] #hot-roofwin .hotLabel, #stage[data-stage="S4"] #hot-press .hotLabel, #stage[data-stage="S4"] #hot-inkwell .hotLabel { display: none; }
-#hot-ink { left: 40px; top: 405px; width: 170px; height: 155px; }
+#hot-ink { left: 40px; top: 405px; width: 170px; height: 155px; z-index: 16; }
+/* v5b: ink sits above Ana where the two hotspots overlap (x 150-210,
+   y 405-560), so the visible pot answers as ink again — R1 boundary
+   210/211 restored. Ana keeps everything above y=405 and right of x=210. */
 #hot-window { left: 30px; top: 56px; width: 220px; height: 144px; }
 #hot-stand { left: 1105px; top: 305px; width: 165px; height: 260px; }
 #hot-press { left: 975px; top: 290px; width: 290px; height: 290px; }
