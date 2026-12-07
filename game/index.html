@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEND THE TORN STORY</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <header id="titlebar"><span id="gameTitle">MEND THE TORN STORY</span></header>
+
+  <div id="inkMeter" class="chip">INK: 3/3</div>
+
+  <div id="page-bell" class="page" data-page="bell" role="button" tabindex="0" aria-label="Torn page, the bell">
+    <div class="pageBody"><span class="sentence">The bell hung in the <span class="blank">____</span>.</span> <span class="sentence">Its ring called the village home.</span></div>
+    <div class="pageFooter">First the river, then the bridge, then the bell.</div>
+  </div>
+
+  <div id="page-river" class="page" data-page="river" role="button" tabindex="0" aria-label="Torn page, the river">
+    <div class="pageBody"><span class="sentence">The river ran cold and <span class="blank">____</span>.</span> <span class="sentence">A girl crossed it each dawn with warm bread.</span></div>
+    <div class="pageFooter">First the river, then the bridge, then the bell.</div>
+    <div class="pageTag">TORN PAGE</div>
+  </div>
+
+  <div id="page-bridge" class="page" data-page="bridge" role="button" tabindex="0" aria-label="Torn page, the bridge">
+    <div class="pageBody"><span class="sentence">The bridge stood on seven <span class="blank">____</span>.</span> <span class="sentence">The girl paid the toll with a song.</span></div>
+    <div class="pageFooter">First the river, then the bridge, then the bell.</div>
+  </div>
+
+  <div id="hot-ink" class="hotspot" data-hot="ink" role="button" tabindex="0" aria-label="Ink pot"><span class="hotLabel">INK POT</span></div>
+  <div id="hot-press" class="hotspot" data-hot="press" role="button" tabindex="0" aria-label="Binding press"><span class="hotLabel">BINDING PRESS</span></div>
+  <div id="hot-ana" class="hotspot" data-hot="ana" role="button" tabindex="0" aria-label="Ana, the bookbinder"><span class="hotLabel">ANA</span></div>
+  <div id="stack-river" class="stackZone" data-page="river" role="button" tabindex="0" aria-label="Mended river page, in the press stack"></div>
+  <div id="stack-bridge" class="stackZone" data-page="bridge" role="button" tabindex="0" aria-label="Mended bridge page, in the press stack"></div>
+  <div id="stack-bell" class="stackZone" data-page="bell" role="button" tabindex="0" aria-label="Mended bell page, in the press stack"></div>
+
+  <div id="ledger" class="chip">MENDED: 0/3 &middot; REMEMBERS: &mdash;</div>
+  <div id="tooltip" hidden></div>
+  <div id="cursorLabel" hidden></div>
+
+  <div id="bookOverlay" hidden>
+    <div id="bookTitle">THE RIVER, THE BRIDGE, THE BELL</div>
+    <div id="endLine">THE END</div>
+    <div id="endHint">Click the book to start again.</div>
+  </div>
+
+  <div id="dialogue"><span id="speakerTag">ANA</span><span id="dialogueLines"><span class="dlgLine">A story knows its own order.</span><span class="dlgLine">The river first &mdash; ask the page, not me.</span></span></div>
+
+  <div id="pocket"><span id="pocketLabel">POCKET</span>
+    <button id="inv-folder" class="invItem" type="button"><span class="invIcon invFolderIcon"></span><span class="invName">BONE FOLDER</span><span class="invDesc">Smooths a page flat. Stamps it MENDED &#10003;.</span></button>
+    <button id="inv-ink" class="invItem" type="button"><span class="invIcon invInkIcon"></span><span class="invName">POT OF INK</span><span class="invDesc">Blue ink for the missing words.</span></button>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
