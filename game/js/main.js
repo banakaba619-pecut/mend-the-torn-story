@@ -3,7 +3,7 @@
 // frame, and renders the DOM (dialogue, ledger, pages, pocket) from state.
 import { applyClick, createGameState, MISSING_WORDS, resetGame } from "./puzzle.js";
 import { showDialogue } from "./dialogue.js";
-import { ledgerText, nextRequiredPage, rememberAloud } from "./memory.js";
+import { objectiveText, nextRequiredPage, rememberAloud } from "./memory.js";
 import { renderInventory } from "./inventory.js";
 import { attachHotspotHover, hoverOff } from "./hotspots.js";
 import { paintScene } from "./scene.js";
@@ -21,8 +21,12 @@ let state = shotName ? stateForShot(shotName) : createGameState();
 function render() {
   showDialogue(state.dialogueId);
   stage.dataset.stage = state.stage;
-  document.getElementById("ledger").textContent = ledgerText(state);
-  document.getElementById("anaBubble").textContent = rememberAloud(state);
+  document.getElementById("objective").textContent = objectiveText(state);
+  document.getElementById("anaBubble").textContent = "ANA \u2014 " + rememberAloud(state);
+  // On the cover the verb rides on the page tag itself, so no floating
+  // chip is needed there: "TORN PAGE · READ" is one block, not two.
+  const tag = document.querySelector("#page-river .pageTag");
+  if (tag) tag.textContent = state.tagVerb ? "TORN PAGE \u00b7 " + state.tagVerb : "TORN PAGE";
   document.getElementById("stamp1").hidden = !state.mended.river || state.stage === "S4";
   document.getElementById("stamp2").hidden = !state.mended.bridge || state.stage === "S4";
   renderInventory(state);
@@ -102,6 +106,10 @@ function bindClicks() {
   document.getElementById("inv-ink").addEventListener("click", () => {
     state.selectedTool = "ink";
     clickTarget("ink");
+  });
+  document.getElementById("inv-ribbon").addEventListener("click", () => {
+    state.selectedTool = "ribbon";
+    clickTarget("ribbon");
   });
   document.getElementById("bookOverlay").addEventListener("click", () => clickTarget("book"));
   stage.addEventListener("keydown", (event) => {

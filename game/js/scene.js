@@ -1,18 +1,21 @@
-// scene.js — paints the workshop, restaged for v2: one hero page at the
+// scene.js — paints the workshop, restaged for v2b: one hero page at the
 // centre, Ana big at the desk, a sunbeam from the window for depth, and
-// a room that warms shot by shot until it turns gold at the end.
-// All art is drawn, no images.
+// a room that darkens to teal and warms shot by shot until it turns gold
+// at the end. A closed door waits on the right wall; it opens in the
+// ending. All art is drawn, no images.
 import { drawAna } from "./character.js";
 import { paintEnding } from "./ending.js";
 import { PAGE_ORDER } from "./memory.js";
 
-// One palette per stage: cool day, one warm corner, dusk, warm, gold.
+// One palette per stage: cool teal day, one warm corner, amber dusk with
+// the window light dominant, deeper dusk, gold. The wall is dark teal now,
+// so the warm light reads at thumbnail size instead of washing out.
 const PALETTES = {
-  S0: { wall: "#f5efe0", desk: "#8a5a33", deskTop: "#9a6a3e", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(255, 244, 200, 0.5)", overlay: null },
-  S1: { wall: "#f5e8cf", desk: "#8a5a33", deskTop: "#9a6a3e", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(255, 238, 180, 0.55)", overlay: "rgba(255, 190, 90, 0.14)" },
-  S2: { wall: "#f0d9ae", desk: "#8a5a33", deskTop: "#96683c", panes: ["#f2c078", "#e8a860", "#f7d49a", "#e09a4e"], beam: "rgba(255, 214, 130, 0.55)", overlay: "rgba(255, 140, 60, 0.18)" },
-  S3: { wall: "#f2dcb4", desk: "#8a5a33", deskTop: "#96683c", panes: ["#f2c078", "#e8a860", "#f7d49a", "#e09a4e"], beam: "rgba(255, 214, 130, 0.55)", overlay: "rgba(255, 170, 70, 0.20)" },
-  S4: { wall: "#f6dd9e", desk: "#8a5a33", deskTop: "#96683c", panes: ["#f2c078", "#e8a860", "#f7d49a", "#e09a4e"], beam: "rgba(255, 220, 140, 0.6)", overlay: null },
+  S0: { wall: "#23484c", trim: "#1a363a", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(190, 220, 240, 0.40)", beamCore: "rgba(220, 238, 250, 0.45)", overlay: null, glow: null, glowR: 0, beamWide: false },
+  S1: { wall: "#2e5046", trim: "#23403a", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#9dbedb", "#7fa8cc", "#b8d2e8", "#8fb4d4"], beam: "rgba(255, 232, 170, 0.50)", beamCore: "rgba(255, 246, 210, 0.5)", overlay: "rgba(255, 190, 90, 0.14)", glow: "rgba(255, 210, 120, 0.45)", glowR: 220, beamWide: false },
+  S2: { wall: "#46382a", trim: "#33271c", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#ffd97a", "#f7b84e", "#ffe9a8", "#f2a93e"], beam: "rgba(255, 200, 110, 0.62)", beamCore: "rgba(255, 232, 170, 0.55)", overlay: "rgba(255, 140, 60, 0.16)", glow: "rgba(255, 190, 90, 0.55)", glowR: 300, beamWide: true },
+  S3: { wall: "#4a3822", trim: "#372a18", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#ffd97a", "#f7b84e", "#ffe9a8", "#f2a93e"], beam: "rgba(255, 200, 110, 0.62)", beamCore: "rgba(255, 232, 170, 0.55)", overlay: "rgba(255, 170, 70, 0.18)", glow: "rgba(255, 190, 90, 0.50)", glowR: 280, beamWide: true },
+  S4: { wall: "#54401f", trim: "#3f3016", frame: "#4a3220", desk: "#7a4e2c", deskTop: "#8a5a33", panes: ["#ffd97a", "#f7b84e", "#ffe9a8", "#f2a93e"], beam: "rgba(255, 220, 140, 0.60)", beamCore: "rgba(255, 240, 190, 0.55)", overlay: null, glow: "rgba(255, 210, 110, 0.45)", glowR: 260, beamWide: true },
 };
 
 const MOTES = [
@@ -24,12 +27,12 @@ const MOTES = [
 function paintWall(ctx, pal) {
   ctx.fillStyle = pal.wall;
   ctx.fillRect(0, 0, 1280, 290);
-  ctx.fillStyle = "#e7dcc2";
+  ctx.fillStyle = pal.trim;
   ctx.fillRect(0, 282, 1280, 8);
 }
 
 function paintWindow(ctx, pal) {
-  ctx.fillStyle = "#1e3a5f";
+  ctx.fillStyle = pal.frame;
   ctx.fillRect(30, 56, 220, 144);
   let i = 0;
   for (let r = 0; r < 2; r++) {
@@ -39,7 +42,7 @@ function paintWindow(ctx, pal) {
       i += 1;
     }
   }
-  ctx.fillStyle = "#1e3a5f";
+  ctx.fillStyle = pal.frame;
   ctx.fillRect(137, 66, 10, 124);
   ctx.fillRect(40, 122, 200, 10);
   ctx.fillStyle = "#8a5a33";
@@ -55,24 +58,70 @@ function paintWindow(ctx, pal) {
   ctx.fill();
 }
 
+// The window's own halo: from S1 on, the light around the panes is the
+// room's dominant warm source, and at dusk it owns the wall.
+function paintWindowGlow(ctx, pal) {
+  if (!pal.glow) return;
+  ctx.save();
+  const glow = ctx.createRadialGradient(140, 128, 20, 140, 128, pal.glowR);
+  glow.addColorStop(0, pal.glow);
+  glow.addColorStop(1, "rgba(255, 190, 90, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 700, 420);
+  ctx.restore();
+}
+
+// The door on the right wall, shut while the story is torn. It opens in
+// the ending, when the reader arrives.
+function paintDoor(ctx) {
+  ctx.fillStyle = "#3a2a18";
+  ctx.fillRect(1148, 62, 106, 228);
+  ctx.fillStyle = "#4a3220";
+  ctx.fillRect(1156, 70, 90, 220);
+  ctx.strokeStyle = "#2a1e10";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(1166, 84, 70, 82);
+  ctx.strokeRect(1166, 180, 70, 82);
+  ctx.fillStyle = "#c9a227";
+  ctx.beginPath();
+  ctx.arc(1228, 196, 7, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 // One diagonal sunbeam from the window down to the hero page, with
-// dust motes drifting in it: the room's single source of depth.
+// dust motes drifting in it: the room's single source of depth. At dusk
+// the beam widens and turns amber, covering half the desk.
 function paintSunbeam(ctx, pal) {
+  const wide = pal.beamWide;
   ctx.save();
   ctx.fillStyle = pal.beam;
   ctx.beginPath();
-  ctx.moveTo(60, 212);
-  ctx.lineTo(250, 212);
-  ctx.lineTo(830, 520);
-  ctx.lineTo(430, 520);
+  if (wide) {
+    ctx.moveTo(40, 212);
+    ctx.lineTo(280, 212);
+    ctx.lineTo(1020, 520);
+    ctx.lineTo(360, 520);
+  } else {
+    ctx.moveTo(60, 212);
+    ctx.lineTo(250, 212);
+    ctx.lineTo(830, 520);
+    ctx.lineTo(430, 520);
+  }
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = "rgba(255, 250, 220, 0.5)";
+  ctx.fillStyle = pal.beamCore;
   ctx.beginPath();
-  ctx.moveTo(120, 212);
-  ctx.lineTo(210, 212);
-  ctx.lineTo(640, 520);
-  ctx.lineTo(520, 520);
+  if (wide) {
+    ctx.moveTo(100, 212);
+    ctx.lineTo(220, 212);
+    ctx.lineTo(780, 520);
+    ctx.lineTo(520, 520);
+  } else {
+    ctx.moveTo(120, 212);
+    ctx.lineTo(210, 212);
+    ctx.lineTo(640, 520);
+    ctx.lineTo(520, 520);
+  }
   ctx.closePath();
   ctx.fill();
   ctx.restore();
@@ -273,8 +322,13 @@ export function paintScene(ctx, state) {
   ctx.clearRect(0, 0, 1280, 720);
   paintWall(ctx, pal);
   paintWindow(ctx, pal);
-  paintSunbeam(ctx, pal);
+  paintWindowGlow(ctx, pal);
+  paintDoor(ctx);
   paintDesk(ctx, pal);
+  // The beam comes after the desk now: in v2 the desk covered it below
+  // y 290, leaving only a short strip on the wall. The light must lie
+  // across the desk to read as the room's dominant source.
+  paintSunbeam(ctx, pal);
   paintStack(ctx, state);
   paintPress(ctx, state);
   drawAna(ctx, state);

@@ -1,5 +1,6 @@
-// memory.js — the desk ledger: what Ana remembers, always on screen,
-// in full sentences, never as an empty placeholder.
+// memory.js — what Ana remembers, and the objective line that always
+// rides in the titlebar. Memory speaks in full sentences (bubble,
+// dialogue, stamps), never as an empty placeholder.
 export const PAGE_ORDER = ["river", "bridge", "bell"];
 
 /** How many pages are mended so far. */
@@ -15,12 +16,14 @@ export function nextRequiredPage(state) {
   return null;
 }
 
-/** Ledger line for the desk front edge, matching the dialogue at every stage. */
-export function ledgerText(state) {
-  const done = PAGE_ORDER.filter((p) => state.mended[p]);
-  if (done.length === 0) return "ANA IS WAITING";
-  const remembered = done.map((p) => p + " \u2713").join(" \u00b7 ");
-  return "ANA REMEMBERS: " + remembered;
+/** The objective line for the titlebar: the next page to mend, or the whole story. */
+export function objectiveText(state) {
+  const done = mendedCount(state);
+  if (state.stage === "S4") return "THE STORY IS WHOLE";
+  if (done === 0) return "MEND THE RIVER PAGE";
+  if (done === 1) return "MEND THE BRIDGE PAGE";
+  if (done === 2) return "MEND THE BELL PAGE";
+  return "CLOSE THE PRESS";
 }
 
 /** What Ana says aloud about what she remembers, in her own words. */
@@ -32,8 +35,8 @@ export function rememberAloud(state) {
   return "The story lives!";
 }
 
-/** Ink meter text: 3/3 down to EMPTY, one use per page. */
+/** Ink count, folded into the POT OF INK item name: "3/3" down to EMPTY, one use per page. */
 export function inkMeterText(state) {
-  if (state.ink <= 0) return "INK: EMPTY";
-  return "INK: " + state.ink + "/3";
+  if (state.ink <= 0) return "EMPTY";
+  return state.ink + "/3";
 }

@@ -41,7 +41,7 @@ export function attachHotspotHover(state, refresh) {
       state.cursorText = "READ";
       state.tooltipText = null;
     } else if (el.classList.contains("invItem")) {
-      state.hover = el.id === "inv-folder" ? "folder" : "ink";
+      state.hover = el.id === "inv-folder" ? "folder" : el.id === "inv-ribbon" ? "ribbon" : "ink";
       state.cursorText = cursorLabelFor(state.hover);
       state.tooltipText = null;
     } else if (el.id === "bookOverlay") {

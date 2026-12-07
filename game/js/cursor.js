@@ -9,6 +9,7 @@ export const CURSOR_LABELS = {
   "press": "\u25bc PRESS",
   "ana": "\u275d TALK",
   "book": "\u25c9 READ",
+  "ribbon": "\u2726 KEEP",
 };
 
 export const TOOLTIPS = {
@@ -18,6 +19,7 @@ export const TOOLTIPS = {
   "ink": "Blue ink. Dip the pen to write the missing word.",
   "press": "The press. It binds the pages when all three are mended.",
   "folder": "Smooths a page flat. Stamps it MENDED \u2713.",
+  "ribbon": "A silk ribbon bookmark, a gift from Ana.",
 };
 
 /** Label the cursor chip for a target, or clear it. */

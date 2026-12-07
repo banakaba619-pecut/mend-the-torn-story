@@ -1,6 +1,8 @@
 // ending.js — the room transforms when the story is whole: a gold wash,
 // the book glowing at the centre, and the torn pages flying back into
 // it. The room stays visible around the book; nothing covers the scene.
+// And the door on the right wall stands open: the reader has arrived,
+// a small dark silhouette in the warm doorway — the payoff has a person.
 const FLYING_PAGES = [
   { x: 210, y: 300, rot: -0.55, w: 92, h: 68 },
   { x: 1020, y: 270, rot: 0.42, w: 92, h: 68 },
@@ -60,6 +62,47 @@ function drawSpark(ctx, x, y) {
   ctx.stroke();
 }
 
+/** Paint the open door and the reader in it. Only runs on stage S4. */
+function paintReaderAtDoor(ctx) {
+  // the doorway, open and warm
+  const glow = ctx.createLinearGradient(1156, 70, 1156, 290);
+  glow.addColorStop(0, "#ffe9a8");
+  glow.addColorStop(1, "#f7b84e");
+  ctx.fillStyle = glow;
+  ctx.fillRect(1156, 70, 90, 220);
+  // warm spill from the doorway across the desk
+  ctx.save();
+  ctx.fillStyle = "rgba(255, 200, 110, 0.35)";
+  ctx.beginPath();
+  ctx.moveTo(1156, 290);
+  ctx.lineTo(1246, 290);
+  ctx.lineTo(1120, 520);
+  ctx.lineTo(1000, 520);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  // the reader: a small dark silhouette, head and shoulders and a book
+  // held to the chest, standing in the light — kept above the press
+  // label, so the whole figure stays visible
+  ctx.fillStyle = "#2a1a12";
+  ctx.beginPath();
+  ctx.arc(1201, 150, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(1186, 178);
+  ctx.lineTo(1216, 178);
+  ctx.lineTo(1224, 252);
+  ctx.lineTo(1178, 252);
+  ctx.closePath();
+  ctx.fill();
+  // the book the reader carries, cream against the dark shape
+  ctx.fillStyle = "#fbf6e8";
+  ctx.fillRect(1192, 206, 20, 14);
+  ctx.strokeStyle = "#c9a227";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1192, 206, 20, 14);
+}
+
 /** Paint the solved-room transformation. Only runs on stage S4. */
 export function paintEnding(ctx, state) {
   if (state.stage !== "S4") return;
@@ -74,6 +117,7 @@ export function paintEnding(ctx, state) {
   ctx.fillStyle = glow;
   ctx.fillRect(320, 15, 640, 640);
   ctx.restore();
+  paintReaderAtDoor(ctx);
   for (const page of FLYING_PAGES) drawFlyingPage(ctx, page);
   for (const [x, y] of SPARKS) drawSpark(ctx, x, y);
 }

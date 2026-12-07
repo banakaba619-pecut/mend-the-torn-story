@@ -8,17 +8,21 @@ import { createGameState } from "./puzzle.js";
 export function stateForShot(name) {
   const state = createGameState();
   if (name === "cover") {
-    // Cool day. One hero page, Ana waiting, the torn stack shut.
+    // Cool teal day. One hero page, its river world painted inside it,
+    // Ana waiting, the torn stack shut. No floating verb chip on the
+    // cover: the verb rides on the page tag ("TORN PAGE · READ").
     state.hover = "page-river";
-    state.cursorText = "\u25c9 READ";
+    state.cursorText = "";
+    state.tagVerb = "READ";
     state.cursorX = 700;
     state.cursorY = 460;
     state.tooltipText = null;
     return state;
   }
   if (name === "hotspot") {
-    // The river is mended; the bridge page is lifted, its word written
-    // in thick blue ink, one big gold MENDED stamp, one corner warming.
+    // The river is mended; the bridge page is lifted, its green stone
+    // bridge painted inside it, its word written in thick blue ink, one
+    // big gold MENDED stamp, one corner warming.
     state.stage = "S1";
     state.mended.river = true;
     state.held = "bridge";
@@ -33,8 +37,10 @@ export function stateForShot(name) {
     return state;
   }
   if (name === "memory") {
-    // Dusk comes in. Two pages mended, two gold stamps, the bell page
-    // lifted, Ana smiling, the pen at the ink pot.
+    // Dusk comes in and the window light takes over. Two pages mended,
+    // two gold stamps, the bell page lifted with its amber square
+    // painted inside it, Ana smiling, the pen at the ink pot, and the
+    // silk ribbon now in the pocket.
     state.stage = "S2";
     state.mended.river = true;
     state.mended.bridge = true;
@@ -50,7 +56,7 @@ export function stateForShot(name) {
   }
   if (name === "solved") {
     // The room turns gold. The book glows at the centre, the pages fly
-    // back into it, Ana joyful.
+    // back into it, Ana joyful, and the reader stands in the open door.
     state.stage = "S4";
     state.mended.river = true;
     state.mended.bridge = true;

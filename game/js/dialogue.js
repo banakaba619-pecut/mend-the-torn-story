@@ -13,6 +13,7 @@ export const DIALOGUE = {
   "D-DONE-BRIDGE": ["The bridge page is mended.", "It waits in the press."],
   "D-DONE-BELL": ["The bell page is mended.", "It waits in the press."],
   "D-ALL-MENDED": ["All three pages are mended.", "Close the press."],
+  "D-RIBBON": ["A silk ribbon, for the story's end.", "Ana pressed it into your hand herself."],
   "D-END": ["There \u2014 the story holds together again.", "You did it, dear reader."],
 };
 

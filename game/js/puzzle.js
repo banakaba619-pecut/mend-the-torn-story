@@ -25,6 +25,7 @@ export function createGameState() {
     tooltipText: null,
     tooltipX: 0,
     tooltipY: 0,
+    tagVerb: null,
   };
 }
 
@@ -100,11 +101,15 @@ export function resetGame(state) {
 
 /**
  * One click, by target name: page-river, page-bridge, page-bell, ink,
- * folder, press, ana, book. Wrong-order clicks scold and cost nothing.
+ * folder, press, ana, book, ribbon. Wrong-order clicks scold and cost nothing.
  */
 export function applyClick(state, target) {
   if (target === "ana") {
     state.dialogueId = stageDialogueId(state.stage);
+    return;
+  }
+  if (target === "ribbon") {
+    state.dialogueId = "D-RIBBON";
     return;
   }
   if (target === "book" || target === "press") { clickPress(state); return; }

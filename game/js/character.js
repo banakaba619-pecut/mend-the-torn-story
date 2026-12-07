@@ -1,7 +1,8 @@
-// character.js — Ana, the bookbinder, big in the scene: round apron,
-// spectacles, grey bun, ink on her fingers. She sits at the desk,
-// left of the hero page, one arm reaching to hold it. Her mood follows
-// the stage: waiting, nodding, smiling, joyful.
+// character.js — Ana, the bookbinder, big in the scene: a tapered apron
+// that reads as a garment (not a round plate), a dark shawl over her
+// shoulders, spectacles, grey bun, ink on her fingers. She sits at the
+// desk, left of the hero page, one arm reaching to hold it. Her mood
+// follows the stage: waiting, nodding, smiling, joyful.
 function anaMood(stage) {
   if (stage === "S1") return "nod";
   if (stage === "S2" || stage === "S3") return "smile";
@@ -29,15 +30,37 @@ export function drawAna(ctx, state) {
   ctx.closePath();
   ctx.fill();
 
-  // round white apron, big enough to read at thumbnail size
+  // tapered white apron: narrow at the shoulders, flaring to the desk,
+  // with a dark outline — a garment, not a round plate
   ctx.fillStyle = "#fbf6e8";
   ctx.beginPath();
-  ctx.ellipse(cx, 400, 100, 96, 0, 0, Math.PI * 2);
+  ctx.moveTo(cx - 58, 306);
+  ctx.lineTo(cx + 58, 306);
+  ctx.lineTo(cx + 104, 496);
+  ctx.quadraticCurveTo(cx + 104, 524, cx + 74, 524);
+  ctx.lineTo(cx - 74, 524);
+  ctx.quadraticCurveTo(cx - 104, 524, cx - 104, 496);
+  ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = "#d8cdb2";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#2a2118";
+  ctx.lineWidth = 4;
   ctx.stroke();
-  // apron straps
+  // dark shawl over her shoulders: a deep teal V across the chest, with
+  // a gold pin — it breaks the white mass and says "person" at a glance
+  ctx.fillStyle = "#1e3a4a";
+  ctx.beginPath();
+  ctx.moveTo(cx - 74, 264);
+  ctx.lineTo(cx + 74, 264);
+  ctx.lineTo(cx + 42, 356);
+  ctx.lineTo(cx, 384);
+  ctx.lineTo(cx - 42, 356);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#c9a227";
+  ctx.beginPath();
+  ctx.arc(cx, 366, 6, 0, Math.PI * 2);
+  ctx.fill();
+  // apron straps, over the shawl
   ctx.strokeStyle = "#fbf6e8";
   ctx.lineWidth = 10;
   ctx.beginPath();
